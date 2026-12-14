@@ -1,0 +1,12 @@
+=== Stage A: grounded shield (v3 ring r >= 60 mm, z 4.0-11.0 mm), C1 +3000 At, C2 -1450 At
+
+Collisionless trapping, 1200 ns:      no shield      with shield
+  trapped                              94.10%         94.10%   (+-0.53%)
+  target face                           3.65%          3.65%
+  box walls (not recorded)              2.25%          2.25%
+  trapped by launch radius (no shield / shield):  0-4: 0/0  4-8: 38/38  8-12: 100/100  12-16: 98/98  16-20: 98/98  20-24: 95/95  24-28: 95/95  28-32: 93/93  32-36: 92/92  36-40: 95/95  40-44: 97/97  44-48: 99/99  48-52: 100/100
+
+MCC (Ar 0.5 Pa, 200 primaries) at 400 ns:    no shield      with shield
+  ionizations per primary              12.87          12.73
+  electrons in volume                   2735           2696
+  electrons / ions on the shield         -             1 / 0

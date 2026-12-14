@@ -1,0 +1,207 @@
+===== run_v31_c2sweep.sh Mon Nov 30 19:56:44 CET 2026
+FEMM: /mnt/d/femm42/bin/femm.exe   C2 values: -1200 -1500 -2100 -2400   ensemble: 500 gyro x 500 e
+
+########## C2 = -1200 At  (c2m1200) ##########
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-1200 At
+racetrack (Bz=0, 1 mm above target): r = 31.43 mm, B_parallel = 59.6 mT
+max B_parallel on target: 76.5 mT at r = 21.0 mm
+flux return within r = 50 mm: 0.596
+axis null (distance from target face): 98.25 mm
+max |B| in steel: 1.44 T
+RZ grid: r 0..110.0 mm (441), z 0.0..100.0 mm (401)
+Wrote magnetron_v31_B3d_c2m1200.h5: shape (309, 309, 191), spacing 0.0005 m, offset [-0.077, -0.077, 0.0]
+  check (x=   0 mm, y=0, z=1 mm): Bx=   0.00 mT  Bz= 111.20 mT
+  check (x=  20 mm, y=0, z=1 mm): Bx=  75.92 mT  Bz=  64.09 mT
+  check (x=  30 mm, y=0, z=1 mm): Bx=  62.91 mT  Bz=   6.03 mT
+  check (x=  40 mm, y=0, z=1 mm): Bx=  31.52 mT  Bz= -29.17 mT
+WarpX running (per-step output in ensemble_500g_500e_v31_c2m1200.log; follow with: tail -f ensemble_500g_500e_v31_c2m1200.log)
+ensemble_500g_500e_v31_c2m1200 DONE: 240000 steps in 49.7 min (12.43 ms/step)
+=== ensemble_500g_500e_v31_c2m1200: 500 electrons, 240000 steps = 1200 ns = 500 reference gyro-periods
+Still in volume at end: 460 (92.0%)   recorded losses: 24   unrecorded losses: 16
+   alive                    460  ( 92.0%)
+   box wall (not recorded)    16  (  3.2%)
+   target face               24  (  4.8%)
+
+Survival:
+       5.0 ns (   2.1 gyro):  498  ( 99.6%)
+      10.0 ns (   4.2 gyro):  489  ( 97.8%)
+      20.0 ns (   8.3 gyro):  483  ( 96.6%)
+      50.0 ns (  20.8 gyro):  482  ( 96.4%)
+     100.0 ns (  41.7 gyro):  480  ( 96.0%)
+     200.0 ns (  83.3 gyro):  477  ( 95.4%)
+     500.0 ns ( 208.3 gyro):  472  ( 94.4%)
+    1000.0 ns ( 416.7 gyro):  465  ( 93.0%)
+Late-time (t > 20 ns) exponential loss time: 30678 ns = 12782 gyro-periods
+
+Fraction still in volume vs launch radius:
+   r0   0-  4 mm: n=  4  trapped   0.0%  
+   r0   4-  8 mm: n= 11  trapped   0.0%  
+   r0   8- 12 mm: n= 15  trapped  93.3%  #####################################
+   r0  12- 16 mm: n= 23  trapped 100.0%  ########################################
+   r0  16- 20 mm: n= 23  trapped 100.0%  ########################################
+   r0  20- 24 mm: n= 31  trapped  83.9%  ##################################
+   r0  24- 28 mm: n= 36  trapped  94.4%  ######################################
+   r0  28- 32 mm: n= 55  trapped  90.9%  ####################################
+   r0  32- 36 mm: n= 50  trapped  94.0%  ######################################
+   r0  36- 40 mm: n= 50  trapped  88.0%  ###################################
+   r0  40- 44 mm: n= 71  trapped  97.2%  #######################################
+   r0  44- 48 mm: n= 78  trapped 100.0%  ########################################
+   r0  48- 52 mm: n= 53  trapped  98.1%  #######################################
+
+Saved ensemble_500g_500e_v31_c2m1200_analysis/confinement_summary.png, trapping_vs_r0.csv, losses.csv
+
+########## C2 = -1500 At  (c2m1500) ##########
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-1500 At
+racetrack (Bz=0, 1 mm above target): r = 30.80 mm, B_parallel = 60.8 mT
+max B_parallel on target: 75.9 mT at r = 21.0 mm
+flux return within r = 50 mm: 0.800
+axis null (distance from target face): 76.75 mm
+max |B| in steel: 1.43 T
+RZ grid: r 0..110.0 mm (441), z 0.0..100.0 mm (401)
+Wrote magnetron_v31_B3d_c2m1500.h5: shape (309, 309, 191), spacing 0.0005 m, offset [-0.077, -0.077, 0.0]
+  check (x=   0 mm, y=0, z=1 mm): Bx=   0.00 mT  Bz= 108.27 mT
+  check (x=  20 mm, y=0, z=1 mm): Bx=  75.36 mT  Bz=  61.49 mT
+  check (x=  30 mm, y=0, z=1 mm): Bx=  62.63 mT  Bz=   3.37 mT
+  check (x=  40 mm, y=0, z=1 mm): Bx=  30.84 mT  Bz= -32.78 mT
+WarpX running (per-step output in ensemble_500g_500e_v31_c2m1500.log; follow with: tail -f ensemble_500g_500e_v31_c2m1500.log)
+ensemble_500g_500e_v31_c2m1500 DONE: 240000 steps in 56.6 min (14.15 ms/step)
+=== ensemble_500g_500e_v31_c2m1500: 500 electrons, 240000 steps = 1200 ns = 500 reference gyro-periods
+Still in volume at end: 478 (95.6%)   recorded losses: 13   unrecorded losses: 9
+   alive                    478  ( 95.6%)
+   box wall (not recorded)     9  (  1.8%)
+   target face               13  (  2.6%)
+
+Survival:
+       5.0 ns (   2.1 gyro):  499  ( 99.8%)
+      10.0 ns (   4.2 gyro):  495  ( 99.0%)
+      20.0 ns (   8.3 gyro):  491  ( 98.2%)
+      50.0 ns (  20.8 gyro):  489  ( 97.8%)
+     100.0 ns (  41.7 gyro):  489  ( 97.8%)
+     200.0 ns (  83.3 gyro):  486  ( 97.2%)
+     500.0 ns ( 208.3 gyro):  485  ( 97.0%)
+    1000.0 ns ( 416.7 gyro):  479  ( 95.8%)
+Late-time (t > 20 ns) exponential loss time: 49232 ns = 20513 gyro-periods
+
+Fraction still in volume vs launch radius:
+   r0   0-  4 mm: n=  4  trapped   0.0%  
+   r0   4-  8 mm: n= 11  trapped  54.5%  ######################
+   r0   8- 12 mm: n= 15  trapped 100.0%  ########################################
+   r0  12- 16 mm: n= 23  trapped 100.0%  ########################################
+   r0  16- 20 mm: n= 23  trapped 100.0%  ########################################
+   r0  20- 24 mm: n= 31  trapped  90.3%  ####################################
+   r0  24- 28 mm: n= 36  trapped  97.2%  #######################################
+   r0  28- 32 mm: n= 55  trapped  96.4%  #######################################
+   r0  32- 36 mm: n= 50  trapped  92.0%  #####################################
+   r0  36- 40 mm: n= 50  trapped  94.0%  ######################################
+   r0  40- 44 mm: n= 71  trapped 100.0%  ########################################
+   r0  44- 48 mm: n= 78  trapped 100.0%  ########################################
+   r0  48- 52 mm: n= 53  trapped 100.0%  ########################################
+
+Saved ensemble_500g_500e_v31_c2m1500_analysis/confinement_summary.png, trapping_vs_r0.csv, losses.csv
+
+########## C2 = -2100 At  (c2m2100) ##########
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-2100 At
+racetrack (Bz=0, 1 mm above target): r = 29.61 mm, B_parallel = 63.0 mT
+max B_parallel on target: 74.9 mT at r = 21.0 mm
+flux return within r = 50 mm: 1.309
+axis null (distance from target face): 55.25 mm
+max |B| in steel: 1.43 T
+RZ grid: r 0..110.0 mm (441), z 0.0..100.0 mm (401)
+Wrote magnetron_v31_B3d_c2m2100.h5: shape (309, 309, 191), spacing 0.0005 m, offset [-0.077, -0.077, 0.0]
+  check (x=   0 mm, y=0, z=1 mm): Bx=   0.00 mT  Bz= 102.40 mT
+  check (x=  20 mm, y=0, z=1 mm): Bx=  74.23 mT  Bz=  56.31 mT
+  check (x=  30 mm, y=0, z=1 mm): Bx=  62.07 mT  Bz=  -1.93 mT
+  check (x=  40 mm, y=0, z=1 mm): Bx=  29.47 mT  Bz= -39.99 mT
+WarpX running (per-step output in ensemble_500g_500e_v31_c2m2100.log; follow with: tail -f ensemble_500g_500e_v31_c2m2100.log)
+ensemble_500g_500e_v31_c2m2100 DONE: 240000 steps in 56.9 min (14.23 ms/step)
+=== ensemble_500g_500e_v31_c2m2100: 500 electrons, 240000 steps = 1200 ns = 500 reference gyro-periods
+Still in volume at end: 401 (80.2%)   recorded losses: 18   unrecorded losses: 81
+   alive                    401  ( 80.2%)
+   box wall (not recorded)    81  ( 16.2%)
+   target face               18  (  3.6%)
+
+Survival:
+       5.0 ns (   2.1 gyro):  500  (100.0%)
+      10.0 ns (   4.2 gyro):  433  ( 86.6%)
+      20.0 ns (   8.3 gyro):  423  ( 84.6%)
+      50.0 ns (  20.8 gyro):  419  ( 83.8%)
+     100.0 ns (  41.7 gyro):  417  ( 83.4%)
+     200.0 ns (  83.3 gyro):  416  ( 83.2%)
+     500.0 ns ( 208.3 gyro):  412  ( 82.4%)
+    1000.0 ns ( 416.7 gyro):  404  ( 80.8%)
+Late-time (t > 20 ns) exponential loss time: 26545 ns = 11060 gyro-periods
+
+Fraction still in volume vs launch radius:
+   r0   0-  4 mm: n=  4  trapped   0.0%  
+   r0   4-  8 mm: n= 11  trapped  81.8%  #################################
+   r0   8- 12 mm: n= 15  trapped 100.0%  ########################################
+   r0  12- 16 mm: n= 23  trapped 100.0%  ########################################
+   r0  16- 20 mm: n= 23  trapped  95.7%  ######################################
+   r0  20- 24 mm: n= 31  trapped  90.3%  ####################################
+   r0  24- 28 mm: n= 36  trapped  94.4%  ######################################
+   r0  28- 32 mm: n= 55  trapped  96.4%  #######################################
+   r0  32- 36 mm: n= 50  trapped  90.0%  ####################################
+   r0  36- 40 mm: n= 50  trapped  94.0%  ######################################
+   r0  40- 44 mm: n= 71  trapped  98.6%  #######################################
+   r0  44- 48 mm: n= 78  trapped  70.5%  ############################
+   r0  48- 52 mm: n= 53  trapped   0.0%  
+
+Saved ensemble_500g_500e_v31_c2m2100_analysis/confinement_summary.png, trapping_vs_r0.csv, losses.csv
+
+########## C2 = -2400 At  (c2m2400) ##########
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-2400 At
+racetrack (Bz=0, 1 mm above target): r = 29.12 mm, B_parallel = 63.8 mT
+max B_parallel on target: 74.3 mT at r = 21.0 mm
+flux return within r = 50 mm: 1.622
+axis null (distance from target face): 48.75 mm
+max |B| in steel: 1.42 T
+RZ grid: r 0..110.0 mm (441), z 0.0..100.0 mm (401)
+Wrote magnetron_v31_B3d_c2m2400.h5: shape (309, 309, 191), spacing 0.0005 m, offset [-0.077, -0.077, 0.0]
+  check (x=   0 mm, y=0, z=1 mm): Bx=   0.00 mT  Bz=  99.47 mT
+  check (x=  20 mm, y=0, z=1 mm): Bx=  73.67 mT  Bz=  53.71 mT
+  check (x=  30 mm, y=0, z=1 mm): Bx=  61.78 mT  Bz=  -4.58 mT
+  check (x=  40 mm, y=0, z=1 mm): Bx=  28.79 mT  Bz= -43.60 mT
+WarpX running (per-step output in ensemble_500g_500e_v31_c2m2400.log; follow with: tail -f ensemble_500g_500e_v31_c2m2400.log)
+ensemble_500g_500e_v31_c2m2400 DONE: 240000 steps in 53.3 min (13.32 ms/step)
+=== ensemble_500g_500e_v31_c2m2400: 500 electrons, 240000 steps = 1200 ns = 500 reference gyro-periods
+Still in volume at end: 374 (74.8%)   recorded losses: 17   unrecorded losses: 109
+   alive                    374  ( 74.8%)
+   box wall (not recorded)   109  ( 21.8%)
+   target face               17  (  3.4%)
+
+Survival:
+       5.0 ns (   2.1 gyro):  500  (100.0%)
+      10.0 ns (   4.2 gyro):  403  ( 80.6%)
+      20.0 ns (   8.3 gyro):  398  ( 79.6%)
+      50.0 ns (  20.8 gyro):  393  ( 78.6%)
+     100.0 ns (  41.7 gyro):  389  ( 77.8%)
+     200.0 ns (  83.3 gyro):  384  ( 76.8%)
+     500.0 ns ( 208.3 gyro):  381  ( 76.2%)
+    1000.0 ns ( 416.7 gyro):  376  ( 75.2%)
+Late-time (t > 20 ns) exponential loss time: 30831 ns = 12846 gyro-periods
+
+Fraction still in volume vs launch radius:
+   r0   0-  4 mm: n=  4  trapped   0.0%  
+   r0   4-  8 mm: n= 11  trapped  90.9%  ####################################
+   r0   8- 12 mm: n= 15  trapped  93.3%  #####################################
+   r0  12- 16 mm: n= 23  trapped 100.0%  ########################################
+   r0  16- 20 mm: n= 23  trapped 100.0%  ########################################
+   r0  20- 24 mm: n= 31  trapped  80.6%  ################################
+   r0  24- 28 mm: n= 36  trapped  94.4%  ######################################
+   r0  28- 32 mm: n= 55  trapped  96.4%  #######################################
+   r0  32- 36 mm: n= 50  trapped  90.0%  ####################################
+   r0  36- 40 mm: n= 50  trapped 100.0%  ########################################
+   r0  40- 44 mm: n= 71  trapped  98.6%  #######################################
+   r0  44- 48 mm: n= 78  trapped  34.6%  ##############
+   r0  48- 52 mm: n= 53  trapped   0.0%  
+
+Saved ensemble_500g_500e_v31_c2m2400_analysis/confinement_summary.png, trapping_vs_r0.csv, losses.csv
+V3.1 C2 sweep (C1 = +3000 At), ensembles 500 gyro x 500 e
+ C2 [At]  race r  B_par  return   null  steel |  @100ns    end   axis   core   edge   tgt top/wall
+   -2400   29.1mm  63.8mT   1.622  48.8mm  1.42T |   77.8%  74.8%  66.7%  84.3%   0.0%  3.4%    21.8%
+   -2100   29.6mm  63.0mT   1.309  55.2mm  1.43T |   83.4%  80.2%  60.0%  90.7%   0.0%  3.6%    16.2%
+   -1800   30.2mm  61.9mT   1.037  64.0mm  1.43T |   91.4%  87.6%  53.3%  95.8%  30.2%  3.6%     8.8%
+   -1500   30.8mm  60.8mT   0.800  76.8mm  1.43T |   97.8%  95.6%  40.0%  97.0% 100.0%  2.6%     1.8%
+   -1200   31.4mm  59.6mT   0.596  98.2mm  1.44T |   96.0%  92.0%   0.0%  94.4%  98.1%  4.8%     3.2%
+Saved v31_c2_sweep_summary.csv and v31_c2_sweep_summary.png
+C2 SWEEP DONE

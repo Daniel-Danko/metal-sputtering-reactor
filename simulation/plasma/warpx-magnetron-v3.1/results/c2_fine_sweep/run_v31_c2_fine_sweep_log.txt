@@ -1,0 +1,598 @@
+===== run_v31_c2sweep.sh Tue Dec  1 11:39:01 CET 2026
+FEMM: /mnt/d/femm42/bin/femm.exe   C2 values: -1300 -1400 -1450 -1500 -1550 -1600 -1700   ensemble: 500 gyro x 2000 e
+
+########## C2 = -1300 At  (c2m1300) ##########
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-1300 At
+racetrack (Bz=0, 1 mm above target): r = 31.22 mm, B_parallel = 60.0 mT
+max B_parallel on target: 76.3 mT at r = 21.0 mm
+flux return within r = 50 mm: 0.661
+axis null (distance from target face): 89.50 mm
+max |B| in steel: 1.44 T
+RZ grid: r 0..110.0 mm (441), z 0.0..100.0 mm (401)
+Wrote magnetron_v31_B3d_c2m1300.h5: shape (309, 309, 191), spacing 0.0005 m, offset [-0.077, -0.077, 0.0]
+  check (x=   0 mm, y=0, z=1 mm): Bx=   0.00 mT  Bz= 110.23 mT
+  check (x=  20 mm, y=0, z=1 mm): Bx=  75.73 mT  Bz=  63.22 mT
+  check (x=  30 mm, y=0, z=1 mm): Bx=  62.82 mT  Bz=   5.14 mT
+  check (x=  40 mm, y=0, z=1 mm): Bx=  31.29 mT  Bz= -30.37 mT
+WarpX running: 240000 steps, 2000 electrons (full output in ensemble_500g_2000e_v31_c2m1300.log). Progress every 2 min:
+  11:44  C2 -1300: step 3576 / 240000 (1%)   electrons in volume: 1951 / 2000
+  11:46  C2 -1300: step 10613 / 240000 (4%)   electrons in volume: 1941 / 2000
+  11:48  C2 -1300: step 17969 / 240000 (7%)   electrons in volume: 1933 / 2000
+  11:50  C2 -1300: step 25389 / 240000 (10%)   electrons in volume: 1928 / 2000
+  11:52  C2 -1300: step 33649 / 240000 (14%)   electrons in volume: 1925 / 2000
+  11:54  C2 -1300: step 41377 / 240000 (17%)   electrons in volume: 1921 / 2000
+  11:56  C2 -1300: step 49053 / 240000 (20%)   electrons in volume: 1919 / 2000
+  11:58  C2 -1300: step 57176 / 240000 (23%)   electrons in volume: 1918 / 2000
+  12:00  C2 -1300: step 65763 / 240000 (27%)   electrons in volume: 1918 / 2000
+  12:02  C2 -1300: step 74056 / 240000 (30%)   electrons in volume: 1915 / 2000
+  12:03  C2 -1300: step 82192 / 240000 (34%)   electrons in volume: 1912 / 2000
+  12:05  C2 -1300: step 90443 / 240000 (37%)   electrons in volume: 1911 / 2000
+  12:08  C2 -1300: step 98843 / 240000 (41%)   electrons in volume: 1909 / 2000
+  12:09  C2 -1300: step 106864 / 240000 (44%)   electrons in volume: 1907 / 2000
+  12:11  C2 -1300: step 115330 / 240000 (48%)   electrons in volume: 1906 / 2000
+  12:13  C2 -1300: step 123833 / 240000 (51%)   electrons in volume: 1903 / 2000
+  12:16  C2 -1300: step 132921 / 240000 (55%)   electrons in volume: 1903 / 2000
+  12:17  C2 -1300: step 141596 / 240000 (58%)   electrons in volume: 1901 / 2000
+  12:19  C2 -1300: step 150248 / 240000 (62%)   electrons in volume: 1900 / 2000
+  12:21  C2 -1300: step 158467 / 240000 (66%)   electrons in volume: 1898 / 2000
+  12:23  C2 -1300: step 167062 / 240000 (69%)   electrons in volume: 1894 / 2000
+  12:25  C2 -1300: step 176171 / 240000 (73%)   electrons in volume: 1889 / 2000
+  12:27  C2 -1300: step 185276 / 240000 (77%)   electrons in volume: 1886 / 2000
+  12:29  C2 -1300: step 194077 / 240000 (80%)   electrons in volume: 1884 / 2000
+  12:31  C2 -1300: step 203265 / 240000 (84%)   electrons in volume: 1880 / 2000
+  12:33  C2 -1300: step 212036 / 240000 (88%)   electrons in volume: 1879 / 2000
+  12:35  C2 -1300: step 220953 / 240000 (92%)   electrons in volume: 1876 / 2000
+  12:37  C2 -1300: step 230279 / 240000 (95%)   electrons in volume: 1873 / 2000
+  12:39  C2 -1300: step 239313 / 240000 (99%)   electrons in volume: 1868 / 2000
+  12:41  C2 -1300: step 240000 / 240000 (100%)   electrons in volume: 1867 / 2000
+ensemble_500g_2000e_v31_c2m1300 DONE: 240000 steps in 57.7 min (14.42 ms/step)
+=== ensemble_500g_2000e_v31_c2m1300: 2000 electrons, 240000 steps = 1200 ns = 500 reference gyro-periods
+Still in volume at end: 1867 (93.3%)   recorded losses: 75   unrecorded losses: 58
+   alive                   1867  ( 93.3%)
+   box wall (not recorded)    58  (  2.9%)
+   target face               75  (  3.8%)
+
+Survival:
+       5.0 ns (   2.1 gyro): 1998  ( 99.9%)
+      10.0 ns (   4.2 gyro): 1971  ( 98.5%)
+      20.0 ns (   8.3 gyro): 1949  ( 97.5%)
+      50.0 ns (  20.8 gyro): 1941  ( 97.0%)
+     100.0 ns (  41.7 gyro): 1931  ( 96.5%)
+     200.0 ns (  83.3 gyro): 1922  ( 96.1%)
+     500.0 ns ( 208.3 gyro): 1909  ( 95.5%)
+    1000.0 ns ( 416.7 gyro): 1881  ( 94.0%)
+Late-time (t > 20 ns) exponential loss time: 35662 ns = 14859 gyro-periods
+
+Fraction still in volume vs launch radius:
+   r0   0-  4 mm: n= 13  trapped   0.0%  
+   r0   4-  8 mm: n= 52  trapped  13.5%  #####
+   r0   8- 12 mm: n= 75  trapped 100.0%  ########################################
+   r0  12- 16 mm: n=100  trapped  97.0%  #######################################
+   r0  16- 20 mm: n=113  trapped  98.2%  #######################################
+   r0  20- 24 mm: n=139  trapped  94.2%  ######################################
+   r0  24- 28 mm: n=163  trapped  93.3%  #####################################
+   r0  28- 32 mm: n=219  trapped  96.3%  #######################################
+   r0  32- 36 mm: n=210  trapped  92.9%  #####################################
+   r0  36- 40 mm: n=229  trapped  92.1%  #####################################
+   r0  40- 44 mm: n=256  trapped  98.0%  #######################################
+   r0  44- 48 mm: n=257  trapped  98.1%  #######################################
+   r0  48- 52 mm: n=174  trapped 100.0%  ########################################
+
+Saved ensemble_500g_2000e_v31_c2m1300_analysis/confinement_summary.png, trapping_vs_r0.csv, losses.csv
+
+########## C2 = -1400 At  (c2m1400) ##########
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-1400 At
+racetrack (Bz=0, 1 mm above target): r = 31.01 mm, B_parallel = 60.4 mT
+max B_parallel on target: 76.1 mT at r = 21.0 mm
+flux return within r = 50 mm: 0.729
+axis null (distance from target face): 82.50 mm
+max |B| in steel: 1.43 T
+RZ grid: r 0..110.0 mm (441), z 0.0..100.0 mm (401)
+Wrote magnetron_v31_B3d_c2m1400.h5: shape (309, 309, 191), spacing 0.0005 m, offset [-0.077, -0.077, 0.0]
+  check (x=   0 mm, y=0, z=1 mm): Bx=   0.00 mT  Bz= 109.25 mT
+  check (x=  20 mm, y=0, z=1 mm): Bx=  75.54 mT  Bz=  62.36 mT
+  check (x=  30 mm, y=0, z=1 mm): Bx=  62.73 mT  Bz=   4.26 mT
+  check (x=  40 mm, y=0, z=1 mm): Bx=  31.07 mT  Bz= -31.57 mT
+WarpX running: 240000 steps, 2000 electrons (full output in ensemble_500g_2000e_v31_c2m1400.log). Progress every 2 min:
+  12:46  C2 -1400: step 3569 / 240000 (1%)   electrons in volume: 1963 / 2000
+  12:48  C2 -1400: step 10901 / 240000 (4%)   electrons in volume: 1952 / 2000
+  12:50  C2 -1400: step 18588 / 240000 (7%)   electrons in volume: 1944 / 2000
+  12:52  C2 -1400: step 26581 / 240000 (11%)   electrons in volume: 1939 / 2000
+  12:54  C2 -1400: step 34711 / 240000 (14%)   electrons in volume: 1933 / 2000
+  12:56  C2 -1400: step 43576 / 240000 (18%)   electrons in volume: 1928 / 2000
+  12:58  C2 -1400: step 52001 / 240000 (21%)   electrons in volume: 1925 / 2000
+  13:00  C2 -1400: step 60517 / 240000 (25%)   electrons in volume: 1922 / 2000
+  13:02  C2 -1400: step 67844 / 240000 (28%)   electrons in volume: 1921 / 2000
+  13:04  C2 -1400: step 75292 / 240000 (31%)   electrons in volume: 1919 / 2000
+  13:06  C2 -1400: step 82905 / 240000 (34%)   electrons in volume: 1918 / 2000
+  13:08  C2 -1400: step 91400 / 240000 (38%)   electrons in volume: 1916 / 2000
+  13:10  C2 -1400: step 98960 / 240000 (41%)   electrons in volume: 1915 / 2000
+  13:12  C2 -1400: step 107147 / 240000 (44%)   electrons in volume: 1913 / 2000
+  13:14  C2 -1400: step 115457 / 240000 (48%)   electrons in volume: 1911 / 2000
+  13:16  C2 -1400: step 123787 / 240000 (51%)   electrons in volume: 1908 / 2000
+  13:18  C2 -1400: step 131813 / 240000 (54%)   electrons in volume: 1905 / 2000
+  13:20  C2 -1400: step 139675 / 240000 (58%)   electrons in volume: 1903 / 2000
+  13:22  C2 -1400: step 147442 / 240000 (61%)   electrons in volume: 1900 / 2000
+  13:24  C2 -1400: step 155490 / 240000 (64%)   electrons in volume: 1898 / 2000
+  13:26  C2 -1400: step 163056 / 240000 (67%)   electrons in volume: 1897 / 2000
+  13:28  C2 -1400: step 171319 / 240000 (71%)   electrons in volume: 1894 / 2000
+  13:30  C2 -1400: step 178690 / 240000 (74%)   electrons in volume: 1892 / 2000
+  13:32  C2 -1400: step 186924 / 240000 (77%)   electrons in volume: 1890 / 2000
+  13:34  C2 -1400: step 195132 / 240000 (81%)   electrons in volume: 1890 / 2000
+  13:36  C2 -1400: step 203349 / 240000 (84%)   electrons in volume: 1888 / 2000
+  13:38  C2 -1400: step 212119 / 240000 (88%)   electrons in volume: 1884 / 2000
+  13:40  C2 -1400: step 220859 / 240000 (92%)   electrons in volume: 1880 / 2000
+  13:43  C2 -1400: step 229165 / 240000 (95%)   electrons in volume: 1875 / 2000
+  13:44  C2 -1400: step 237376 / 240000 (98%)   electrons in volume: 1872 / 2000
+  13:47  C2 -1400: step 240000 / 240000 (100%)   electrons in volume: 1872 / 2000
+ensemble_500g_2000e_v31_c2m1400 DONE: 240000 steps in 60.3 min (15.07 ms/step)
+=== ensemble_500g_2000e_v31_c2m1400: 2000 electrons, 240000 steps = 1200 ns = 500 reference gyro-periods
+Still in volume at end: 1872 (93.6%)   recorded losses: 81   unrecorded losses: 47
+   alive                   1872  ( 93.6%)
+   box wall (not recorded)    47  (  2.4%)
+   target face               81  (  4.0%)
+
+Survival:
+       5.0 ns (   2.1 gyro): 2000  (100.0%)
+      10.0 ns (   4.2 gyro): 1984  ( 99.2%)
+      20.0 ns (   8.3 gyro): 1961  ( 98.0%)
+      50.0 ns (  20.8 gyro): 1953  ( 97.7%)
+     100.0 ns (  41.7 gyro): 1943  ( 97.2%)
+     200.0 ns (  83.3 gyro): 1930  ( 96.5%)
+     500.0 ns ( 208.3 gyro): 1915  ( 95.8%)
+    1000.0 ns ( 416.7 gyro): 1889  ( 94.5%)
+Late-time (t > 20 ns) exponential loss time: 31700 ns = 13208 gyro-periods
+
+Fraction still in volume vs launch radius:
+   r0   0-  4 mm: n= 13  trapped   0.0%  
+   r0   4-  8 mm: n= 52  trapped  34.6%  ##############
+   r0   8- 12 mm: n= 75  trapped  98.7%  #######################################
+   r0  12- 16 mm: n=100  trapped  97.0%  #######################################
+   r0  16- 20 mm: n=113  trapped  98.2%  #######################################
+   r0  20- 24 mm: n=139  trapped  91.4%  #####################################
+   r0  24- 28 mm: n=163  trapped  93.3%  #####################################
+   r0  28- 32 mm: n=219  trapped  95.4%  ######################################
+   r0  32- 36 mm: n=210  trapped  90.5%  ####################################
+   r0  36- 40 mm: n=229  trapped  94.3%  ######################################
+   r0  40- 44 mm: n=256  trapped  98.4%  #######################################
+   r0  44- 48 mm: n=257  trapped  98.4%  #######################################
+   r0  48- 52 mm: n=174  trapped  99.4%  ########################################
+
+Saved ensemble_500g_2000e_v31_c2m1400_analysis/confinement_summary.png, trapping_vs_r0.csv, losses.csv
+
+########## C2 = -1450 At  (c2m1450) ##########
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-1450 At
+racetrack (Bz=0, 1 mm above target): r = 30.87 mm, B_parallel = 60.7 mT
+max B_parallel on target: 76.0 mT at r = 21.0 mm
+flux return within r = 50 mm: 0.764
+axis null (distance from target face): 79.50 mm
+max |B| in steel: 1.43 T
+RZ grid: r 0..110.0 mm (441), z 0.0..100.0 mm (401)
+Wrote magnetron_v31_B3d_c2m1450.h5: shape (309, 309, 191), spacing 0.0005 m, offset [-0.077, -0.077, 0.0]
+  check (x=   0 mm, y=0, z=1 mm): Bx=   0.00 mT  Bz= 108.76 mT
+  check (x=  20 mm, y=0, z=1 mm): Bx=  75.45 mT  Bz=  61.92 mT
+  check (x=  30 mm, y=0, z=1 mm): Bx=  62.68 mT  Bz=   3.82 mT
+  check (x=  40 mm, y=0, z=1 mm): Bx=  30.95 mT  Bz= -32.18 mT
+WarpX running: 240000 steps, 2000 electrons (full output in ensemble_500g_2000e_v31_c2m1450.log). Progress every 2 min:
+  13:51  C2 -1450: step 3423 / 240000 (1%)   electrons in volume: 1968 / 2000
+  13:53  C2 -1450: step 10474 / 240000 (4%)   electrons in volume: 1954 / 2000
+  13:55  C2 -1450: step 17846 / 240000 (7%)   electrons in volume: 1949 / 2000
+  13:57  C2 -1450: step 25853 / 240000 (10%)   electrons in volume: 1945 / 2000
+  13:59  C2 -1450: step 34138 / 240000 (14%)   electrons in volume: 1943 / 2000
+  14:01  C2 -1450: step 42021 / 240000 (17%)   electrons in volume: 1937 / 2000
+  14:03  C2 -1450: step 50084 / 240000 (20%)   electrons in volume: 1932 / 2000
+  14:05  C2 -1450: step 58052 / 240000 (24%)   electrons in volume: 1929 / 2000
+  14:07  C2 -1450: step 65871 / 240000 (27%)   electrons in volume: 1927 / 2000
+  14:09  C2 -1450: step 73260 / 240000 (30%)   electrons in volume: 1924 / 2000
+  14:11  C2 -1450: step 81430 / 240000 (33%)   electrons in volume: 1921 / 2000
+  14:13  C2 -1450: step 89187 / 240000 (37%)   electrons in volume: 1919 / 2000
+  14:15  C2 -1450: step 97216 / 240000 (40%)   electrons in volume: 1916 / 2000
+  14:17  C2 -1450: step 104974 / 240000 (43%)   electrons in volume: 1914 / 2000
+  14:19  C2 -1450: step 113009 / 240000 (47%)   electrons in volume: 1912 / 2000
+  14:21  C2 -1450: step 119877 / 240000 (49%)   electrons in volume: 1910 / 2000
+  14:23  C2 -1450: step 127743 / 240000 (53%)   electrons in volume: 1909 / 2000
+  14:25  C2 -1450: step 135706 / 240000 (56%)   electrons in volume: 1906 / 2000
+  14:27  C2 -1450: step 144195 / 240000 (60%)   electrons in volume: 1906 / 2000
+  14:29  C2 -1450: step 151641 / 240000 (63%)   electrons in volume: 1904 / 2000
+  14:31  C2 -1450: step 159668 / 240000 (66%)   electrons in volume: 1903 / 2000
+  14:33  C2 -1450: step 168109 / 240000 (70%)   electrons in volume: 1901 / 2000
+  14:35  C2 -1450: step 176921 / 240000 (73%)   electrons in volume: 1901 / 2000
+  14:37  C2 -1450: step 185147 / 240000 (77%)   electrons in volume: 1897 / 2000
+  14:39  C2 -1450: step 193473 / 240000 (80%)   electrons in volume: 1896 / 2000
+  14:41  C2 -1450: step 201799 / 240000 (84%)   electrons in volume: 1894 / 2000
+  14:43  C2 -1450: step 210399 / 240000 (87%)   electrons in volume: 1890 / 2000
+  14:45  C2 -1450: step 219260 / 240000 (91%)   electrons in volume: 1888 / 2000
+  14:47  C2 -1450: step 227599 / 240000 (94%)   electrons in volume: 1886 / 2000
+  14:49  C2 -1450: step 236107 / 240000 (98%)   electrons in volume: 1884 / 2000
+  14:51  C2 -1450: step 240000 / 240000 (100%)   electrons in volume: 1882 / 2000
+ensemble_500g_2000e_v31_c2m1450 DONE: 240000 steps in 60.3 min (15.08 ms/step)
+=== ensemble_500g_2000e_v31_c2m1450: 2000 electrons, 240000 steps = 1200 ns = 500 reference gyro-periods
+Still in volume at end: 1882 (94.1%)   recorded losses: 73   unrecorded losses: 45
+   alive                   1882  ( 94.1%)
+   box wall (not recorded)    45  (  2.2%)
+   target face               73  (  3.6%)
+
+Survival:
+       5.0 ns (   2.1 gyro): 1999  (100.0%)
+      10.0 ns (   4.2 gyro): 1984  ( 99.2%)
+      20.0 ns (   8.3 gyro): 1964  ( 98.2%)
+      50.0 ns (  20.8 gyro): 1955  ( 97.8%)
+     100.0 ns (  41.7 gyro): 1949  ( 97.5%)
+     200.0 ns (  83.3 gyro): 1939  ( 97.0%)
+     500.0 ns ( 208.3 gyro): 1916  ( 95.8%)
+    1000.0 ns ( 416.7 gyro): 1896  ( 94.8%)
+Late-time (t > 20 ns) exponential loss time: 33404 ns = 13918 gyro-periods
+
+Fraction still in volume vs launch radius:
+   r0   0-  4 mm: n= 13  trapped   0.0%  
+   r0   4-  8 mm: n= 52  trapped  38.5%  ###############
+   r0   8- 12 mm: n= 75  trapped 100.0%  ########################################
+   r0  12- 16 mm: n=100  trapped  98.0%  #######################################
+   r0  16- 20 mm: n=113  trapped  98.2%  #######################################
+   r0  20- 24 mm: n=139  trapped  95.0%  ######################################
+   r0  24- 28 mm: n=163  trapped  95.1%  ######################################
+   r0  28- 32 mm: n=219  trapped  93.2%  #####################################
+   r0  32- 36 mm: n=210  trapped  91.9%  #####################################
+   r0  36- 40 mm: n=229  trapped  95.2%  ######################################
+   r0  40- 44 mm: n=256  trapped  96.9%  #######################################
+   r0  44- 48 mm: n=257  trapped  98.8%  ########################################
+   r0  48- 52 mm: n=174  trapped 100.0%  ########################################
+
+Saved ensemble_500g_2000e_v31_c2m1450_analysis/confinement_summary.png, trapping_vs_r0.csv, losses.csv
+
+########## C2 = -1500 At  (c2m1500) ##########
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-1500 At
+racetrack (Bz=0, 1 mm above target): r = 30.80 mm, B_parallel = 60.8 mT
+max B_parallel on target: 75.9 mT at r = 21.0 mm
+flux return within r = 50 mm: 0.800
+axis null (distance from target face): 76.75 mm
+max |B| in steel: 1.43 T
+RZ grid: r 0..110.0 mm (441), z 0.0..100.0 mm (401)
+Wrote magnetron_v31_B3d_c2m1500.h5: shape (309, 309, 191), spacing 0.0005 m, offset [-0.077, -0.077, 0.0]
+  check (x=   0 mm, y=0, z=1 mm): Bx=   0.00 mT  Bz= 108.27 mT
+  check (x=  20 mm, y=0, z=1 mm): Bx=  75.36 mT  Bz=  61.49 mT
+  check (x=  30 mm, y=0, z=1 mm): Bx=  62.63 mT  Bz=   3.37 mT
+  check (x=  40 mm, y=0, z=1 mm): Bx=  30.84 mT  Bz= -32.78 mT
+WarpX running: 240000 steps, 2000 electrons (full output in ensemble_500g_2000e_v31_c2m1500.log). Progress every 2 min:
+  14:55  C2 -1500: step 3357 / 240000 (1%)   electrons in volume: 1970 / 2000
+  14:57  C2 -1500: step 10487 / 240000 (4%)   electrons in volume: 1962 / 2000
+  14:59  C2 -1500: step 17367 / 240000 (7%)   electrons in volume: 1953 / 2000
+  15:01  C2 -1500: step 25068 / 240000 (10%)   electrons in volume: 1950 / 2000
+  15:03  C2 -1500: step 32461 / 240000 (13%)   electrons in volume: 1948 / 2000
+  15:05  C2 -1500: step 40228 / 240000 (16%)   electrons in volume: 1947 / 2000
+  15:07  C2 -1500: step 47954 / 240000 (19%)   electrons in volume: 1944 / 2000
+  15:09  C2 -1500: step 55422 / 240000 (23%)   electrons in volume: 1942 / 2000
+  15:11  C2 -1500: step 63317 / 240000 (26%)   electrons in volume: 1941 / 2000
+  15:13  C2 -1500: step 70399 / 240000 (29%)   electrons in volume: 1940 / 2000
+  15:15  C2 -1500: step 77970 / 240000 (32%)   electrons in volume: 1935 / 2000
+  15:17  C2 -1500: step 85775 / 240000 (35%)   electrons in volume: 1934 / 2000
+  15:19  C2 -1500: step 93813 / 240000 (39%)   electrons in volume: 1928 / 2000
+  15:21  C2 -1500: step 101872 / 240000 (42%)   electrons in volume: 1926 / 2000
+  15:23  C2 -1500: step 109994 / 240000 (45%)   electrons in volume: 1923 / 2000
+  15:25  C2 -1500: step 117499 / 240000 (48%)   electrons in volume: 1920 / 2000
+  15:27  C2 -1500: step 125334 / 240000 (52%)   electrons in volume: 1919 / 2000
+  15:29  C2 -1500: step 133292 / 240000 (55%)   electrons in volume: 1915 / 2000
+  15:31  C2 -1500: step 141710 / 240000 (59%)   electrons in volume: 1913 / 2000
+  15:33  C2 -1500: step 150041 / 240000 (62%)   electrons in volume: 1912 / 2000
+  15:35  C2 -1500: step 157841 / 240000 (65%)   electrons in volume: 1910 / 2000
+  15:37  C2 -1500: step 165949 / 240000 (69%)   electrons in volume: 1907 / 2000
+  15:39  C2 -1500: step 174153 / 240000 (72%)   electrons in volume: 1905 / 2000
+  15:41  C2 -1500: step 181778 / 240000 (75%)   electrons in volume: 1901 / 2000
+  15:43  C2 -1500: step 189060 / 240000 (78%)   electrons in volume: 1900 / 2000
+  15:45  C2 -1500: step 196940 / 240000 (82%)   electrons in volume: 1894 / 2000
+  15:47  C2 -1500: step 205249 / 240000 (85%)   electrons in volume: 1894 / 2000
+  15:49  C2 -1500: step 213796 / 240000 (89%)   electrons in volume: 1891 / 2000
+  15:51  C2 -1500: step 222122 / 240000 (92%)   electrons in volume: 1889 / 2000
+  15:53  C2 -1500: step 230272 / 240000 (95%)   electrons in volume: 1885 / 2000
+  15:55  C2 -1500: step 238705 / 240000 (99%)   electrons in volume: 1882 / 2000
+  15:57  C2 -1500: step 240000 / 240000 (100%)   electrons in volume: 1882 / 2000
+ensemble_500g_2000e_v31_c2m1500 DONE: 240000 steps in 62.2 min (15.55 ms/step)
+=== ensemble_500g_2000e_v31_c2m1500: 2000 electrons, 240000 steps = 1200 ns = 500 reference gyro-periods
+Still in volume at end: 1882 (94.1%)   recorded losses: 74   unrecorded losses: 44
+   alive                   1882  ( 94.1%)
+   box wall (not recorded)    44  (  2.2%)
+   target face               74  (  3.7%)
+
+Survival:
+       5.0 ns (   2.1 gyro): 1999  (100.0%)
+      10.0 ns (   4.2 gyro): 1984  ( 99.2%)
+      20.0 ns (   8.3 gyro): 1967  ( 98.3%)
+      50.0 ns (  20.8 gyro): 1962  ( 98.1%)
+     100.0 ns (  41.7 gyro): 1952  ( 97.6%)
+     200.0 ns (  83.3 gyro): 1947  ( 97.3%)
+     500.0 ns ( 208.3 gyro): 1926  ( 96.3%)
+    1000.0 ns ( 416.7 gyro): 1894  ( 94.7%)
+Late-time (t > 20 ns) exponential loss time: 29257 ns = 12190 gyro-periods
+
+Fraction still in volume vs launch radius:
+   r0   0-  4 mm: n= 13  trapped   0.0%  
+   r0   4-  8 mm: n= 52  trapped  42.3%  #################
+   r0   8- 12 mm: n= 75  trapped 100.0%  ########################################
+   r0  12- 16 mm: n=100  trapped  98.0%  #######################################
+   r0  16- 20 mm: n=113  trapped  99.1%  ########################################
+   r0  20- 24 mm: n=139  trapped  95.7%  ######################################
+   r0  24- 28 mm: n=163  trapped  92.6%  #####################################
+   r0  28- 32 mm: n=219  trapped  94.5%  ######################################
+   r0  32- 36 mm: n=210  trapped  91.9%  #####################################
+   r0  36- 40 mm: n=229  trapped  95.2%  ######################################
+   r0  40- 44 mm: n=256  trapped  96.9%  #######################################
+   r0  44- 48 mm: n=257  trapped  98.1%  #######################################
+   r0  48- 52 mm: n=174  trapped  99.4%  ########################################
+
+Saved ensemble_500g_2000e_v31_c2m1500_analysis/confinement_summary.png, trapping_vs_r0.csv, losses.csv
+
+########## C2 = -1550 At  (c2m1550) ##########
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-1550 At
+racetrack (Bz=0, 1 mm above target): r = 30.66 mm, B_parallel = 61.1 mT
+max B_parallel on target: 75.9 mT at r = 21.0 mm
+flux return within r = 50 mm: 0.837
+axis null (distance from target face): 74.25 mm
+max |B| in steel: 1.43 T
+RZ grid: r 0..110.0 mm (441), z 0.0..100.0 mm (401)
+Wrote magnetron_v31_B3d_c2m1550.h5: shape (309, 309, 191), spacing 0.0005 m, offset [-0.077, -0.077, 0.0]
+  check (x=   0 mm, y=0, z=1 mm): Bx=   0.00 mT  Bz= 107.78 mT
+  check (x=  20 mm, y=0, z=1 mm): Bx=  75.26 mT  Bz=  61.06 mT
+  check (x=  30 mm, y=0, z=1 mm): Bx=  62.58 mT  Bz=   2.93 mT
+  check (x=  40 mm, y=0, z=1 mm): Bx=  30.72 mT  Bz= -33.38 mT
+WarpX running: 240000 steps, 2000 electrons (full output in ensemble_500g_2000e_v31_c2m1550.log). Progress every 2 min:
+  16:02  C2 -1550: step 3288 / 240000 (1%)   electrons in volume: 1967 / 2000
+  16:04  C2 -1550: step 9867 / 240000 (4%)   electrons in volume: 1957 / 2000
+  16:06  C2 -1550: step 16654 / 240000 (6%)   electrons in volume: 1949 / 2000
+  16:08  C2 -1550: step 23555 / 240000 (9%)   electrons in volume: 1939 / 2000
+  16:10  C2 -1550: step 30364 / 240000 (12%)   electrons in volume: 1931 / 2000
+  16:12  C2 -1550: step 37726 / 240000 (15%)   electrons in volume: 1926 / 2000
+  16:14  C2 -1550: step 44801 / 240000 (18%)   electrons in volume: 1925 / 2000
+  16:16  C2 -1550: step 51187 / 240000 (21%)   electrons in volume: 1922 / 2000
+  16:18  C2 -1550: step 57779 / 240000 (24%)   electrons in volume: 1920 / 2000
+  16:20  C2 -1550: step 64616 / 240000 (26%)   electrons in volume: 1918 / 2000
+  16:22  C2 -1550: step 71263 / 240000 (29%)   electrons in volume: 1915 / 2000
+  16:23  C2 -1550: step 77991 / 240000 (32%)   electrons in volume: 1913 / 2000
+  16:25  C2 -1550: step 84799 / 240000 (35%)   electrons in volume: 1911 / 2000
+  16:27  C2 -1550: step 91215 / 240000 (38%)   electrons in volume: 1908 / 2000
+  16:29  C2 -1550: step 97824 / 240000 (40%)   electrons in volume: 1903 / 2000
+  16:31  C2 -1550: step 104842 / 240000 (43%)   electrons in volume: 1902 / 2000
+  16:33  C2 -1550: step 111524 / 240000 (46%)   electrons in volume: 1902 / 2000
+  16:35  C2 -1550: step 117839 / 240000 (49%)   electrons in volume: 1898 / 2000
+  16:36  C2 -1550: step 124258 / 240000 (51%)   electrons in volume: 1898 / 2000
+  16:38  C2 -1550: step 130992 / 240000 (54%)   electrons in volume: 1894 / 2000
+  16:40  C2 -1550: step 137530 / 240000 (57%)   electrons in volume: 1892 / 2000
+  16:42  C2 -1550: step 143851 / 240000 (59%)   electrons in volume: 1892 / 2000
+  16:44  C2 -1550: step 150705 / 240000 (62%)   electrons in volume: 1890 / 2000
+  16:45  C2 -1550: step 157654 / 240000 (65%)   electrons in volume: 1890 / 2000
+  16:47  C2 -1550: step 164475 / 240000 (68%)   electrons in volume: 1889 / 2000
+  16:49  C2 -1550: step 171203 / 240000 (71%)   electrons in volume: 1888 / 2000
+  16:51  C2 -1550: step 177835 / 240000 (74%)   electrons in volume: 1884 / 2000
+  16:53  C2 -1550: step 184624 / 240000 (76%)   electrons in volume: 1880 / 2000
+  16:55  C2 -1550: step 191918 / 240000 (79%)   electrons in volume: 1877 / 2000
+  16:56  C2 -1550: step 198554 / 240000 (82%)   electrons in volume: 1874 / 2000
+  16:58  C2 -1550: step 205690 / 240000 (85%)   electrons in volume: 1872 / 2000
+  17:00  C2 -1550: step 212145 / 240000 (88%)   electrons in volume: 1870 / 2000
+  17:02  C2 -1550: step 218794 / 240000 (91%)   electrons in volume: 1868 / 2000
+  17:04  C2 -1550: step 225672 / 240000 (94%)   electrons in volume: 1868 / 2000
+  17:06  C2 -1550: step 232571 / 240000 (96%)   electrons in volume: 1866 / 2000
+  17:07  C2 -1550: step 239405 / 240000 (99%)   electrons in volume: 1865 / 2000
+  17:09  C2 -1550: step 240000 / 240000 (100%)   electrons in volume: 1865 / 2000
+ensemble_500g_2000e_v31_c2m1550 DONE: 240000 steps in 67.3 min (16.83 ms/step)
+=== ensemble_500g_2000e_v31_c2m1550: 2000 electrons, 240000 steps = 1200 ns = 500 reference gyro-periods
+Still in volume at end: 1865 (93.2%)   recorded losses: 80   unrecorded losses: 55
+   alive                   1865  ( 93.2%)
+   box wall (not recorded)    55  (  2.8%)
+   target face               80  (  4.0%)
+
+Survival:
+       5.0 ns (   2.1 gyro): 1999  (100.0%)
+      10.0 ns (   4.2 gyro): 1983  ( 99.2%)
+      20.0 ns (   8.3 gyro): 1964  ( 98.2%)
+      50.0 ns (  20.8 gyro): 1955  ( 97.8%)
+     100.0 ns (  41.7 gyro): 1943  ( 97.2%)
+     200.0 ns (  83.3 gyro): 1925  ( 96.2%)
+     500.0 ns ( 208.3 gyro): 1903  ( 95.2%)
+    1000.0 ns ( 416.7 gyro): 1873  ( 93.7%)
+Late-time (t > 20 ns) exponential loss time: 27385 ns = 11410 gyro-periods
+
+Fraction still in volume vs launch radius:
+   r0   0-  4 mm: n= 13  trapped   0.0%  
+   r0   4-  8 mm: n= 52  trapped  51.9%  #####################
+   r0   8- 12 mm: n= 75  trapped  98.7%  #######################################
+   r0  12- 16 mm: n=100  trapped  99.0%  ########################################
+   r0  16- 20 mm: n=113  trapped  98.2%  #######################################
+   r0  20- 24 mm: n=139  trapped  93.5%  #####################################
+   r0  24- 28 mm: n=163  trapped  90.8%  ####################################
+   r0  28- 32 mm: n=219  trapped  95.0%  ######################################
+   r0  32- 36 mm: n=210  trapped  91.9%  #####################################
+   r0  36- 40 mm: n=229  trapped  94.3%  ######################################
+   r0  40- 44 mm: n=256  trapped  97.7%  #######################################
+   r0  44- 48 mm: n=257  trapped  98.1%  #######################################
+   r0  48- 52 mm: n=174  trapped  90.2%  ####################################
+
+Saved ensemble_500g_2000e_v31_c2m1550_analysis/confinement_summary.png, trapping_vs_r0.csv, losses.csv
+
+########## C2 = -1600 At  (c2m1600) ##########
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-1600 At
+racetrack (Bz=0, 1 mm above target): r = 30.59 mm, B_parallel = 61.2 mT
+max B_parallel on target: 75.8 mT at r = 21.0 mm
+flux return within r = 50 mm: 0.875
+axis null (distance from target face): 72.00 mm
+max |B| in steel: 1.43 T
+RZ grid: r 0..110.0 mm (441), z 0.0..100.0 mm (401)
+Wrote magnetron_v31_B3d_c2m1600.h5: shape (309, 309, 191), spacing 0.0005 m, offset [-0.077, -0.077, 0.0]
+  check (x=   0 mm, y=0, z=1 mm): Bx=   0.00 mT  Bz= 107.29 mT
+  check (x=  20 mm, y=0, z=1 mm): Bx=  75.17 mT  Bz=  60.63 mT
+  check (x=  30 mm, y=0, z=1 mm): Bx=  62.54 mT  Bz=   2.49 mT
+  check (x=  40 mm, y=0, z=1 mm): Bx=  30.61 mT  Bz= -33.98 mT
+WarpX running: 240000 steps, 2000 electrons (full output in ensemble_500g_2000e_v31_c2m1600.log). Progress every 2 min:
+  17:14  C2 -1600: step 2955 / 240000 (1%)   electrons in volume: 1975 / 2000
+  17:16  C2 -1600: step 9174 / 240000 (3%)   electrons in volume: 1954 / 2000
+  17:18  C2 -1600: step 15359 / 240000 (6%)   electrons in volume: 1940 / 2000
+  17:20  C2 -1600: step 21442 / 240000 (8%)   electrons in volume: 1928 / 2000
+  17:22  C2 -1600: step 27949 / 240000 (11%)   electrons in volume: 1921 / 2000
+  17:23  C2 -1600: step 34343 / 240000 (14%)   electrons in volume: 1919 / 2000
+  17:25  C2 -1600: step 41009 / 240000 (17%)   electrons in volume: 1915 / 2000
+  17:27  C2 -1600: step 47586 / 240000 (19%)   electrons in volume: 1912 / 2000
+  17:29  C2 -1600: step 54444 / 240000 (22%)   electrons in volume: 1912 / 2000
+  17:31  C2 -1600: step 60960 / 240000 (25%)   electrons in volume: 1908 / 2000
+  17:33  C2 -1600: step 67532 / 240000 (28%)   electrons in volume: 1908 / 2000
+  17:34  C2 -1600: step 74201 / 240000 (30%)   electrons in volume: 1904 / 2000
+  17:36  C2 -1600: step 81052 / 240000 (33%)   electrons in volume: 1903 / 2000
+  17:38  C2 -1600: step 87962 / 240000 (36%)   electrons in volume: 1899 / 2000
+  17:40  C2 -1600: step 94958 / 240000 (39%)   electrons in volume: 1898 / 2000
+  17:42  C2 -1600: step 101484 / 240000 (42%)   electrons in volume: 1895 / 2000
+  17:44  C2 -1600: step 107968 / 240000 (44%)   electrons in volume: 1893 / 2000
+  17:45  C2 -1600: step 114399 / 240000 (47%)   electrons in volume: 1891 / 2000
+  17:47  C2 -1600: step 120741 / 240000 (50%)   electrons in volume: 1888 / 2000
+  17:49  C2 -1600: step 127379 / 240000 (53%)   electrons in volume: 1885 / 2000
+  17:51  C2 -1600: step 134081 / 240000 (55%)   electrons in volume: 1882 / 2000
+  17:53  C2 -1600: step 140183 / 240000 (58%)   electrons in volume: 1879 / 2000
+  17:55  C2 -1600: step 146724 / 240000 (61%)   electrons in volume: 1877 / 2000
+  17:56  C2 -1600: step 153226 / 240000 (63%)   electrons in volume: 1877 / 2000
+  17:58  C2 -1600: step 159249 / 240000 (66%)   electrons in volume: 1874 / 2000
+  18:00  C2 -1600: step 165899 / 240000 (69%)   electrons in volume: 1873 / 2000
+  18:02  C2 -1600: step 172319 / 240000 (71%)   electrons in volume: 1870 / 2000
+  18:04  C2 -1600: step 178862 / 240000 (74%)   electrons in volume: 1868 / 2000
+  18:06  C2 -1600: step 185799 / 240000 (77%)   electrons in volume: 1865 / 2000
+  18:07  C2 -1600: step 192206 / 240000 (80%)   electrons in volume: 1861 / 2000
+  18:09  C2 -1600: step 198436 / 240000 (82%)   electrons in volume: 1861 / 2000
+  18:11  C2 -1600: step 204664 / 240000 (85%)   electrons in volume: 1858 / 2000
+  18:13  C2 -1600: step 210806 / 240000 (87%)   electrons in volume: 1855 / 2000
+  18:15  C2 -1600: step 217060 / 240000 (90%)   electrons in volume: 1854 / 2000
+  18:17  C2 -1600: step 223522 / 240000 (93%)   electrons in volume: 1849 / 2000
+  18:18  C2 -1600: step 229560 / 240000 (95%)   electrons in volume: 1847 / 2000
+  18:20  C2 -1600: step 235952 / 240000 (98%)   electrons in volume: 1843 / 2000
+  18:22  C2 -1600: step 240000 / 240000 (100%)   electrons in volume: 1842 / 2000
+ensemble_500g_2000e_v31_c2m1600 DONE: 240000 steps in 69.0 min (17.26 ms/step)
+=== ensemble_500g_2000e_v31_c2m1600: 2000 electrons, 240000 steps = 1200 ns = 500 reference gyro-periods
+Still in volume at end: 1842 (92.1%)   recorded losses: 85   unrecorded losses: 73
+   alive                   1842  ( 92.1%)
+   box wall (not recorded)    73  (  3.6%)
+   target face               85  (  4.2%)
+
+Survival:
+       5.0 ns (   2.1 gyro): 1999  (100.0%)
+      10.0 ns (   4.2 gyro): 1985  ( 99.2%)
+      20.0 ns (   8.3 gyro): 1968  ( 98.4%)
+      50.0 ns (  20.8 gyro): 1949  ( 97.5%)
+     100.0 ns (  41.7 gyro): 1929  ( 96.5%)
+     200.0 ns (  83.3 gyro): 1915  ( 95.8%)
+     500.0 ns ( 208.3 gyro): 1896  ( 94.8%)
+    1000.0 ns ( 416.7 gyro): 1860  ( 93.0%)
+Late-time (t > 20 ns) exponential loss time: 23918 ns = 9966 gyro-periods
+
+Fraction still in volume vs launch radius:
+   r0   0-  4 mm: n= 13  trapped   0.0%  
+   r0   4-  8 mm: n= 52  trapped  57.7%  #######################
+   r0   8- 12 mm: n= 75  trapped  98.7%  #######################################
+   r0  12- 16 mm: n=100  trapped 100.0%  ########################################
+   r0  16- 20 mm: n=113  trapped  98.2%  #######################################
+   r0  20- 24 mm: n=139  trapped  95.7%  ######################################
+   r0  24- 28 mm: n=163  trapped  90.8%  ####################################
+   r0  28- 32 mm: n=219  trapped  93.2%  #####################################
+   r0  32- 36 mm: n=210  trapped  91.9%  #####################################
+   r0  36- 40 mm: n=229  trapped  93.0%  #####################################
+   r0  40- 44 mm: n=256  trapped  97.3%  #######################################
+   r0  44- 48 mm: n=257  trapped  98.1%  #######################################
+   r0  48- 52 mm: n=174  trapped  77.6%  ###############################
+
+Saved ensemble_500g_2000e_v31_c2m1600_analysis/confinement_summary.png, trapping_vs_r0.csv, losses.csv
+
+########## C2 = -1700 At  (c2m1700) ##########
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-1700 At
+racetrack (Bz=0, 1 mm above target): r = 30.38 mm, B_parallel = 61.6 mT
+max B_parallel on target: 75.6 mT at r = 21.0 mm
+flux return within r = 50 mm: 0.954
+axis null (distance from target face): 67.50 mm
+max |B| in steel: 1.43 T
+RZ grid: r 0..110.0 mm (441), z 0.0..100.0 mm (401)
+Wrote magnetron_v31_B3d_c2m1700.h5: shape (309, 309, 191), spacing 0.0005 m, offset [-0.077, -0.077, 0.0]
+  check (x=   0 mm, y=0, z=1 mm): Bx=   0.00 mT  Bz= 106.31 mT
+  check (x=  20 mm, y=0, z=1 mm): Bx=  74.98 mT  Bz=  59.76 mT
+  check (x=  30 mm, y=0, z=1 mm): Bx=  62.44 mT  Bz=   1.61 mT
+  check (x=  40 mm, y=0, z=1 mm): Bx=  30.38 mT  Bz= -35.18 mT
+WarpX running: 240000 steps, 2000 electrons (full output in ensemble_500g_2000e_v31_c2m1700.log). Progress every 2 min:
+  18:28  C2 -1700: step 1799 / 240000 (0%)   electrons in volume: 1989 / 2000
+  18:30  C2 -1700: step 7688 / 240000 (3%)   electrons in volume: 1910 / 2000
+  18:32  C2 -1700: step 13380 / 240000 (5%)   electrons in volume: 1897 / 2000
+  18:33  C2 -1700: step 19253 / 240000 (8%)   electrons in volume: 1888 / 2000
+  18:35  C2 -1700: step 25103 / 240000 (10%)   electrons in volume: 1881 / 2000
+  18:37  C2 -1700: step 31430 / 240000 (13%)   electrons in volume: 1876 / 2000
+  18:39  C2 -1700: step 37713 / 240000 (15%)   electrons in volume: 1872 / 2000
+  18:41  C2 -1700: step 43995 / 240000 (18%)   electrons in volume: 1871 / 2000
+  18:43  C2 -1700: step 50136 / 240000 (20%)   electrons in volume: 1866 / 2000
+  18:44  C2 -1700: step 56665 / 240000 (23%)   electrons in volume: 1866 / 2000
+  18:46  C2 -1700: step 63327 / 240000 (26%)   electrons in volume: 1862 / 2000
+  18:48  C2 -1700: step 70072 / 240000 (29%)   electrons in volume: 1861 / 2000
+  18:50  C2 -1700: step 76513 / 240000 (31%)   electrons in volume: 1860 / 2000
+  18:52  C2 -1700: step 82690 / 240000 (34%)   electrons in volume: 1860 / 2000
+  18:54  C2 -1700: step 89143 / 240000 (37%)   electrons in volume: 1859 / 2000
+  18:55  C2 -1700: step 95592 / 240000 (39%)   electrons in volume: 1858 / 2000
+  18:57  C2 -1700: step 102203 / 240000 (42%)   electrons in volume: 1856 / 2000
+  18:59  C2 -1700: step 108615 / 240000 (45%)   electrons in volume: 1851 / 2000
+  19:01  C2 -1700: step 114748 / 240000 (47%)   electrons in volume: 1850 / 2000
+  19:03  C2 -1700: step 121075 / 240000 (50%)   electrons in volume: 1846 / 2000
+  19:05  C2 -1700: step 127677 / 240000 (53%)   electrons in volume: 1846 / 2000
+  19:06  C2 -1700: step 134103 / 240000 (55%)   electrons in volume: 1845 / 2000
+  19:08  C2 -1700: step 140483 / 240000 (58%)   electrons in volume: 1844 / 2000
+  19:10  C2 -1700: step 146780 / 240000 (61%)   electrons in volume: 1843 / 2000
+  19:12  C2 -1700: step 152999 / 240000 (63%)   electrons in volume: 1843 / 2000
+  19:14  C2 -1700: step 159595 / 240000 (66%)   electrons in volume: 1842 / 2000
+  19:16  C2 -1700: step 166241 / 240000 (69%)   electrons in volume: 1838 / 2000
+  19:17  C2 -1700: step 173035 / 240000 (72%)   electrons in volume: 1838 / 2000
+  19:19  C2 -1700: step 179812 / 240000 (74%)   electrons in volume: 1837 / 2000
+  19:21  C2 -1700: step 186622 / 240000 (77%)   electrons in volume: 1834 / 2000
+  19:23  C2 -1700: step 192847 / 240000 (80%)   electrons in volume: 1834 / 2000
+  19:25  C2 -1700: step 199190 / 240000 (82%)   electrons in volume: 1832 / 2000
+  19:27  C2 -1700: step 205680 / 240000 (85%)   electrons in volume: 1830 / 2000
+  19:28  C2 -1700: step 209708 / 240000 (87%)   electrons in volume: 1828 / 2000
+  19:30  C2 -1700: step 215574 / 240000 (89%)   electrons in volume: 1826 / 2000
+  19:32  C2 -1700: step 221903 / 240000 (92%)   electrons in volume: 1823 / 2000
+  19:34  C2 -1700: step 228388 / 240000 (95%)   electrons in volume: 1821 / 2000
+  19:36  C2 -1700: step 234876 / 240000 (97%)   electrons in volume: 1816 / 2000
+  19:38  C2 -1700: step 240000 / 240000 (100%)   electrons in volume: 1816 / 2000
+ensemble_500g_2000e_v31_c2m1700 DONE: 240000 steps in 71.1 min (17.78 ms/step)
+=== ensemble_500g_2000e_v31_c2m1700: 2000 electrons, 240000 steps = 1200 ns = 500 reference gyro-periods
+Still in volume at end: 1816 (90.8%)   recorded losses: 78   unrecorded losses: 106
+   alive                   1816  ( 90.8%)
+   box wall (not recorded)   106  (  5.3%)
+   target face               78  (  3.9%)
+
+Survival:
+       5.0 ns (   2.1 gyro): 1997  ( 99.8%)
+      10.0 ns (   4.2 gyro): 1955  ( 97.8%)
+      20.0 ns (   8.3 gyro): 1922  ( 96.1%)
+      50.0 ns (  20.8 gyro): 1903  ( 95.2%)
+     100.0 ns (  41.7 gyro): 1888  ( 94.4%)
+     200.0 ns (  83.3 gyro): 1871  ( 93.5%)
+     500.0 ns ( 208.3 gyro): 1857  ( 92.8%)
+    1000.0 ns ( 416.7 gyro): 1832  ( 91.6%)
+Late-time (t > 20 ns) exponential loss time: 30962 ns = 12901 gyro-periods
+
+Fraction still in volume vs launch radius:
+   r0   0-  4 mm: n= 13  trapped   0.0%  
+   r0   4-  8 mm: n= 52  trapped  71.2%  ############################
+   r0   8- 12 mm: n= 75  trapped 100.0%  ########################################
+   r0  12- 16 mm: n=100  trapped  98.0%  #######################################
+   r0  16- 20 mm: n=113  trapped  97.3%  #######################################
+   r0  20- 24 mm: n=139  trapped  92.8%  #####################################
+   r0  24- 28 mm: n=163  trapped  89.6%  ####################################
+   r0  28- 32 mm: n=219  trapped  94.1%  ######################################
+   r0  32- 36 mm: n=210  trapped  94.8%  ######################################
+   r0  36- 40 mm: n=229  trapped  95.2%  ######################################
+   r0  40- 44 mm: n=256  trapped  98.0%  #######################################
+   r0  44- 48 mm: n=257  trapped  97.7%  #######################################
+   r0  48- 52 mm: n=174  trapped  55.2%  ######################
+
+Saved ensemble_500g_2000e_v31_c2m1700_analysis/confinement_summary.png, trapping_vs_r0.csv, losses.csv
+C2 = -2400: FEMM done, ensemble ensemble_500g_2000e_v31_c2m2400 missing
+C2 = -2100: FEMM done, ensemble ensemble_500g_2000e_v31_c2m2100 missing
+C2 = -1800: FEMM done, ensemble ensemble_500g_2000e_v31 missing
+C2 = -1200: FEMM done, ensemble ensemble_500g_2000e_v31_c2m1200 missing
+V3.1 C2 sweep (C1 = +3000 At), ensembles 500 gyro x 2000 e
+ C2 [At]  race r  B_par  return   null  steel |  @100ns    end   axis   core   edge   tgt top/wall
+   -1700   30.4mm  61.6mT   0.954  67.5mm  1.43T |   94.4%  90.8%  56.9%  95.6%  55.2%  3.9%     5.3%
+   -1600   30.6mm  61.2mT   0.875  72.0mm  1.43T |   96.5%  92.1%  46.2%  95.2%  77.6%  4.2%     3.6%
+   -1550   30.7mm  61.1mT   0.837  74.2mm  1.43T |   97.2%  93.2%  41.5%  95.5%  90.2%  4.0%     2.8%
+   -1500   30.8mm  60.8mT   0.800  76.8mm  1.43T |   97.6%  94.1%  33.8%  95.8%  99.4%  3.7%     2.2%
+   -1450   30.9mm  60.7mT   0.764  79.5mm  1.43T |   97.5%  94.1%  30.8%  95.9% 100.0%  3.6%     2.3%
+   -1400   31.0mm  60.4mT   0.729  82.5mm  1.43T |   97.2%  93.6%  27.7%  95.5%  99.4%  4.0%     2.3%
+   -1300   31.2mm  60.0mT   0.661  89.5mm  1.44T |   96.5%  93.3%  10.8%  95.7% 100.0%  3.8%     2.9%
+Saved v31_c2_sweep_summary.csv and v31_c2_sweep_summary.png
+C2 SWEEP DONE

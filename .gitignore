@@ -1,0 +1,22 @@
+# Large / regenerable simulation output
+*.h5
+*.pmd
+*.ans
+chk*/
+diags/
+*.log
+tmp/
+
+# Field grids: only the final operating point is kept
+*_grid.fld
+!simulation/femm/magnetron-v3.1/c2_sweep/magnetron_v31_c2m1450_grid.fld
+
+# Python / OS clutter
+__pycache__/
+*.pyc
+*.pkl
+.ipynb_checkpoints/
+desktop.ini
+Thumbs.db
+.DS_Store
+~$*
