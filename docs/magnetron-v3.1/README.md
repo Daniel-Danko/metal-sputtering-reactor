@@ -25,17 +25,19 @@ All particle results are numerical predictions; nothing here is experimentally v
 |---|---|
 | `docs/magnetron-v3.1/` | Milestone and preliminary-results reports (PDF), earlier milestone notes |
 | `cad/magnetron-v3.1/` | Magnetron assembly STEP, reactor attachment assembly v1–v3 STEP, Fusion r–z section (DXF), STEP review scripts and section images (`step_review/`) |
-| `simulation/femm/magnetron-v3.1/` | FEMM model, summaries and target line scans for every coil setting, r–z field grid for the final point |
+| `simulation/femm/magnetron-v3.1/` | FEMM model, summaries and target line scans for every coil setting |
+| `simulation/femm/magnetron-v3.1/field_export/` | FEMM r–z field grids (`*_grid.fld`) for every coil setting, and the RZ openPMD field file used by WarpX RZ runs |
 | `analysis/magnetic-field/maxwell-vs-femm-v3.1/` | Maxwell 3D vs FEMM comparison |
 | `simulation/plasma/warpx-magnetron-v3.1/scripts/` | Every script of the chain: FEMM Lua, field export to openPMD, WarpX ensemble / MCC / RZ PIC runs, analysis, figures, data export |
 | `simulation/plasma/warpx-magnetron-v3.1/results/` | Per-run analysis outputs: manifests, used inputs, trapping vs launch radius, losses, sweep and MCC summaries |
+| `…/results/shield_stageA/` | Complete shield Stage A runs including the raw WarpX dumps: trapping run (2000 e, 1200 ns), MCC run (200 e, 400 ns), short check run |
 | `analysis/figures/magnetron-v3.1/` | Final figures 01–06 (PNG + PDF) |
 | `data/processed/magnetron-v3.1/` | `Magnetron_V31_simulation_data.xlsx` plus one CSV per sheet – the numbers behind every figure |
 
 ## Not in the repository
 
-Large and regenerable files are left out (see `.gitignore`): WarpX particle and field dumps (`.h5`), checkpoints,
-3D field files (~0.6 GB each), FEMM `.ans` solutions and field grids for the non-final coil settings, and run logs.
+Large and regenerable files are left out (see `.gitignore`): WarpX particle and field dumps (`.h5`) except the shield Stage A runs, checkpoints,
+3D field files (~0.6 GB each, over GitHub's 100 MB file limit; rebuilt from the `.fld` grids by `ansys_fld_to_openpmd.py`), FEMM `.ans` solutions, and run logs.
 They are rebuilt by the scripts.
 
 ## Rerunning

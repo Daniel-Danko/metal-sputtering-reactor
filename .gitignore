@@ -1,15 +1,18 @@
 # Large / regenerable simulation output
 *.h5
+!simulation/femm/magnetron-v3.1/field_export/*.h5
+!simulation/plasma/warpx-magnetron-v3.1/results/shield_stageA/**/*.h5
 *.pmd
+!simulation/plasma/warpx-magnetron-v3.1/results/shield_stageA/**/*.pmd
 *.ans
 chk*/
 diags/
 *.log
 tmp/
 
-# Field grids: only the final operating point is kept
+# Field grids: only the V3.1 field export is kept
 *_grid.fld
-!simulation/femm/magnetron-v3.1/c2_sweep/magnetron_v31_c2m1450_grid.fld
+!simulation/femm/magnetron-v3.1/field_export/*_grid.fld
 
 # Python / OS clutter
 __pycache__/
