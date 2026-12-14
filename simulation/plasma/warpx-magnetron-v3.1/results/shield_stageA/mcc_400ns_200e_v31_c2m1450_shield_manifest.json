@@ -1,0 +1,32 @@
+{
+  "N_E": 200,
+  "T_END_NS": 400.0,
+  "SEED": 20261201,
+  "DT": 5e-12,
+  "MAX_STEPS": 80000,
+  "SNAP": 4000,
+  "pressure_Pa": 0.5,
+  "T_gas_K": 300.0,
+  "n_gas_m3": 1.20716175267332e+20,
+  "cross_sections": "../warpx-data/MCC_cross_sections/Ar",
+  "processes": [
+    "elastic",
+    "excitation 11.5 eV",
+    "ionization 15.76 eV"
+  ],
+  "V_CATHODE": 400.0,
+  "D_SHEATH": 0.001,
+  "field_file": "magnetron_v31_B3d_c2m1450.h5",
+  "half_width_m": 0.075,
+  "z_top_m": 0.09,
+  "shield": true,
+  "shield_r": 0.06,
+  "shield_z": [
+    0.004,
+    0.011
+  ],
+  "emission_band_m": [
+    0.002,
+    0.05
+  ]
+}

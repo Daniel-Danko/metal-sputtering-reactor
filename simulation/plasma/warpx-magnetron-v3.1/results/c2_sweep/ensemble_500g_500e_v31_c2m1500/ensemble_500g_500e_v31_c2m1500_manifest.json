@@ -1,0 +1,20 @@
+{
+  "N_GYRO": 500,
+  "N_E": 500,
+  "SEED": 20261120,
+  "DT": 5e-12,
+  "MAX_STEPS": 240000,
+  "T_GYRO_REF": 2.4e-09,
+  "V_CATHODE": 400.0,
+  "D_SHEATH": 0.001,
+  "field_file": "magnetron_v31_B3d_c2m1500.h5",
+  "B_only": true,
+  "half_width_m": 0.075,
+  "geometry": "v31",
+  "z_top_m": 0.09,
+  "emission_band_m": [
+    0.002,
+    0.05
+  ],
+  "loss_recording": true
+}

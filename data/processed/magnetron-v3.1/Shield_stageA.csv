@@ -1,0 +1,8 @@
+test,quantity,no_shield,with_shield
+Collisionless 1200 ns,trapped %,94.1,94.1
+Collisionless 1200 ns,lost to target %,3.65,3.65
+Collisionless 1200 ns,lost to walls %,2.25,2.25
+Collisionless 1200 ns,electrons on shield,-,0
+MCC 400 ns,ionizations per primary,12.87,12.73
+MCC 400 ns,electrons in volume,2735,2696
+MCC 400 ns,electrons / ions on shield,-,1 / 0

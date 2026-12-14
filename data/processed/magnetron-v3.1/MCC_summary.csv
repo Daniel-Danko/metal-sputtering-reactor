@@ -1,0 +1,16 @@
+quantity,value
+tag,mcc_800ns_200e_v31_c2m1450
+primaries,200
+t_end_ns,800.000000001281
+pressure_Pa,0.5
+ionizations_total,2725
+ionizations_per_primary,13.625
+ions_hit_target,331
+ions_still_in_volume,2394
+electrons_in_volume_end,2871
+primaries_in_volume_end,188
+electrons_back_to_target,3
+electrons_lost_elsewhere,51
+mean_energy_primaries_end_eV,8.4
+energy_per_ion_pair_eV (report),29.4
+Ar reference W value eV,26.4

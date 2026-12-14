@@ -31,6 +31,13 @@ The project investigates the electromagnetic design, magnetic-field distribution
 | `experiments/` | Experimental protocols and measurements |
 | `references/` | Scientific literature and bibliography |
 
+## Magnetron V3.1
+
+The current magnetron design (Ø100 mm Cu target, two-coil electromagnet) with its full simulation chain:
+FEMM / Maxwell field design, WarpX electron-trapping and coil-sweep studies, argon collisions (MCC),
+the grounded shield check, and a self-consistent RZ discharge simulation (in progress).
+Overview, results and file map: [`docs/magnetron-v3.1/README.md`](docs/magnetron-v3.1/README.md).
+
 ## Methodology
 
 Simulation inputs, raw outputs and processed results are kept separate wherever practical. Analysis scripts are intended to make derived results reproducible and to document unit conversions, coordinate transformations and validation checks.

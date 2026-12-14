@@ -1,0 +1,6 @@
+Magnetron V3.1 (Fusion section) FEMM  C1=3000 At  C2=-1200 At
+racetrack (Bz=0, 1 mm above target): r = 31.43 mm, B_parallel = 59.6 mT
+max B_parallel on target: 76.5 mT at r = 21.0 mm
+flux return within r = 50 mm: 0.596
+axis null (distance from target face): 98.25 mm
+max |B| in steel: 1.44 T
