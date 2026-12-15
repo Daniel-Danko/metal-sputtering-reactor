@@ -13,6 +13,11 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 echo "Project: $P   bucket: gs://$BUCKET   run: ${T_US} us"
 gcloud services enable compute.googleapis.com storage.googleapis.com --project=$P
 gsutil ls -b gs://$BUCKET >/dev/null 2>&1 || gsutil mb -l europe-west4 gs://$BUCKET
+# let the VM's default service account write to the bucket
+PN=$(gcloud projects describe $P --format="value(projectNumber)")
+gcloud storage buckets add-iam-policy-binding gs://$BUCKET \
+  --member=serviceAccount:$PN-compute@developer.gserviceaccount.com \
+  --role=roles/storage.objectAdmin >/dev/null && echo "bucket access granted to the VM"
 
 # newest Deep Learning VM image with CUDA 12 (CUDA 13 no longer supports V100/P100)
 IMG=$(gcloud compute images list --project=deeplearning-platform-release \
