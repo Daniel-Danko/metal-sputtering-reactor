@@ -27,7 +27,8 @@ for i in $(seq 1 60); do
     V=$(modinfo -F version nvidia | cut -d. -f1)
     echo "open NVIDIA module on Volta/Pascal - installing the classic $V module"
     apt-get update -qq && apt-get install -y -qq linux-modules-nvidia-$V-server-$(uname -r) \
-      && touch /opt/ixion_driver_fixed && reboot && exit 0
+      && apt-get remove -y -qq linux-modules-nvidia-$V-server-open-$(uname -r) \
+      && depmod -a && touch /opt/ixion_driver_fixed && reboot && exit 0
   fi
   sleep 20
 done
