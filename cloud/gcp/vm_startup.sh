@@ -52,11 +52,11 @@ cp -n $ROOT/repo/simulation/femm/magnetron-v3.1/field_export/magnetron_v31_Brz_c
 if [ ! -f $ROOT/warpx_built ]; then
   status "building WarpX $WX for sm_${ARCH/./} (30-60 min)"
   apt-get update -qq && apt-get install -y -qq build-essential cmake ninja-build libhdf5-dev python3-venv python3-dev git
-  python3 -m venv $VENV && . $VENV/bin/activate
-  pip install -q --upgrade pip wheel "cmake>=3.24" numpy scipy h5py picmistandard periodictable
+  [ -d $VENV ] || python3 -m venv $VENV; . $VENV/bin/activate
+  pip install -q --upgrade pip wheel setuptools "cmake>=3.24" numpy scipy h5py picmistandard periodictable
   [ -d $ROOT/warpx/.git ] || git clone -q --depth 1 -b $WX https://github.com/BLAST-WarpX/warpx \
     $ROOT/warpx || git clone -q --depth 1 https://github.com/BLAST-WarpX/warpx $ROOT/warpx
-  rm -rf $ROOT/build
+  [ -f $ROOT/build/build.ninja ] || rm -rf $ROOT/build   # keep a half-done build
   [ -f $ROOT/warpx/requirements.txt ] && pip install -q -r $ROOT/warpx/requirements.txt
   export CXX=$(which g++) CC=$(which gcc)
   export CUDACXX=$(ls -d /usr/local/cuda/bin/nvcc 2>/dev/null || which nvcc)
