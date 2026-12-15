@@ -17,7 +17,20 @@ status() { echo "$(date -u +%F_%T) $*" | tee -a $RUN/status.txt
            gsutil -q cp $RUN/status.txt gs://$BUCKET/status.txt || true; }
 
 # ---- 1. GPU driver (Deep Learning VM installs it on first boot)
-for i in $(seq 1 60); do nvidia-smi >/dev/null 2>&1 && break; sleep 20; done
+# Volta/Pascal (V100/P100) cannot run NVIDIA's "open" kernel module that newer images ship.
+# If that module is loaded on such a GPU, swap in the classic one of the same version, reboot.
+OLDGPU=$(lspci | grep -iE "GV100|GP100|V100|P100")
+for i in $(seq 1 60); do
+  nvidia-smi >/dev/null 2>&1 && break
+  if [ -n "$OLDGPU" ] && [ ! -f /opt/ixion_driver_fixed ] && \
+     modinfo -F license nvidia 2>/dev/null | grep -q MIT; then
+    V=$(modinfo -F version nvidia | cut -d. -f1)
+    echo "open NVIDIA module on Volta/Pascal - installing the classic $V module"
+    apt-get update -qq && apt-get install -y -qq linux-modules-nvidia-$V-server-$(uname -r) \
+      && touch /opt/ixion_driver_fixed && reboot && exit 0
+  fi
+  sleep 20
+done
 nvidia-smi >/dev/null 2>&1 || { status "ERROR: no NVIDIA driver after 20 min"; exit 1; }
 GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
 case "$GPU" in *V100*) ARCH=7.0;; *P100*) ARCH=6.0;; *A100*) ARCH=8.0;; *T4*) ARCH=7.5;;
