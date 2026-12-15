@@ -1,0 +1,85 @@
+#!/bin/bash
+# Runs as root on EVERY boot of the IXION GPU VM (it is the VM's startup-script).
+#   first boot : waits for the NVIDIA driver, builds WarpX (RZ, CUDA, double), fetches inputs
+#   every boot : starts the RZ PIC-MCC run, or continues it from the newest checkpoint
+#   always     : copies the outputs to the storage bucket every 10 min; stops the VM when done
+# Settings come from the VM's metadata: bucket, t-us, branch, warpx-version, rz-args.
+exec >> /var/log/ixion.log 2>&1
+echo "===== boot $(date -u)"
+md() { curl -fs -H "Metadata-Flavor: Google" \
+  "http://metadata.google.internal/computeMetadata/v1/instance/attributes/$1"; }
+BUCKET=$(md bucket); T_US=$(md t-us); BRANCH=$(md branch); WX=$(md warpx-version)
+RZ_ARGS=$(md rz-args || true)
+T_US=${T_US:-10}; BRANCH=${BRANCH:-magnetron-v3.1}; WX=${WX:-26.10}
+ROOT=/opt/ixion; RUN=$ROOT/run; VENV=$ROOT/venv
+mkdir -p $RUN
+status() { echo "$(date -u +%F_%T) $*" | tee -a $RUN/status.txt
+           gsutil -q cp $RUN/status.txt gs://$BUCKET/status.txt || true; }
+
+# ---- 1. GPU driver (Deep Learning VM installs it on first boot)
+for i in $(seq 1 60); do nvidia-smi >/dev/null 2>&1 && break; sleep 20; done
+nvidia-smi >/dev/null 2>&1 || { status "ERROR: no NVIDIA driver after 20 min"; exit 1; }
+GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
+case "$GPU" in *V100*) ARCH=7.0;; *P100*) ARCH=6.0;; *A100*) ARCH=8.0;; *T4*) ARCH=7.5;;
+  *L4*) ARCH=8.9;; *H100*) ARCH=9.0;; *) ARCH=7.0;; esac
+status "GPU: $GPU (sm_${ARCH/./})"
+
+# ---- 2. inputs: repo (scripts + RZ field) and argon cross-sections
+if [ ! -d $ROOT/repo ]; then
+  git clone -q --depth 1 -b $BRANCH https://github.com/Daniel-Danko/metal-sputtering-reactor \
+    $ROOT/repo || git clone -q --depth 1 https://github.com/Daniel-Danko/metal-sputtering-reactor $ROOT/repo
+  git clone -q --depth 1 https://github.com/BLAST-WarpX/warpx-data $ROOT/warpx-data \
+    || git clone -q --depth 1 https://github.com/ECP-WarpX/warpx-data $ROOT/warpx-data
+fi
+cp -n $ROOT/repo/simulation/plasma/warpx-magnetron-v3.1/scripts/*.py $RUN/
+cp -n $ROOT/repo/simulation/femm/magnetron-v3.1/field_export/magnetron_v31_Brz_c2m1450.h5 $RUN/
+
+# ---- 3. WarpX build (once, ~30-60 min)
+if [ ! -f $ROOT/warpx_built ]; then
+  status "building WarpX $WX for sm_${ARCH/./} (30-60 min)"
+  apt-get update -qq && apt-get install -y -qq cmake ninja-build libhdf5-dev python3-venv git
+  python3 -m venv $VENV && . $VENV/bin/activate
+  pip install -q --upgrade pip wheel "cmake>=3.24" numpy scipy h5py picmistandard periodictable
+  git clone -q --depth 1 -b $WX https://github.com/BLAST-WarpX/warpx $ROOT/warpx \
+    || git clone -q --depth 1 https://github.com/BLAST-WarpX/warpx $ROOT/warpx
+  [ -f $ROOT/warpx/requirements.txt ] && pip install -q -r $ROOT/warpx/requirements.txt
+  export CUDACXX=$(ls -d /usr/local/cuda/bin/nvcc 2>/dev/null || which nvcc)
+  cmake -S $ROOT/warpx -B $ROOT/build -G Ninja -DWarpX_COMPUTE=CUDA -DWarpX_DIMS=RZ \
+    -DWarpX_PYTHON=ON -DWarpX_EB=ON -DWarpX_OPENPMD=ON -DWarpX_PRECISION=DOUBLE \
+    -DWarpX_MPI=OFF -DWarpX_FFT=OFF -DAMReX_CUDA_ARCH=$ARCH -DCMAKE_BUILD_TYPE=Release \
+    || { status "ERROR: cmake failed, see /var/log/ixion.log"; exit 1; }
+  cmake --build $ROOT/build --target pip_install -j 6 \
+    || { status "ERROR: WarpX build failed, see /var/log/ixion.log"; exit 1; }
+  touch $ROOT/warpx_built; status "WarpX built"
+fi
+. $VENV/bin/activate
+
+# ---- 4. run, or continue from the newest checkpoint
+cd $RUN
+OUT=$(ls -d rzpic_*us_*_output 2>/dev/null | grep -v timing | head -1)
+if [ -f $RUN/DONE ]; then status "run already finished - stopping VM"; shutdown -h now; exit 0; fi
+EXTRA=""
+if [ -n "$OUT" ]; then
+  CK=$(ls -d $OUT/chk/chk* 2>/dev/null | sort | tail -1)
+  [ -n "$CK" ] && EXTRA="--restart $CK"
+fi
+status "starting ${T_US} us run ${EXTRA:-from t=0}"
+
+sync_out() { gsutil -m -q rsync -r -x '.*/chk/.*' $RUN gs://$BUCKET/run >/dev/null 2>&1
+             gsutil -m -q rsync -r $RUN/$(ls -d rzpic_*_output | head -1)/chk \
+               gs://$BUCKET/run/chk >/dev/null 2>&1; }
+( while true; do sleep 600; sync_out
+    L=$(grep "^CIRCUIT" $RUN/rzpic.log | tail -1); [ -n "$L" ] && status "${L#CIRCUIT }"
+  done ) &
+SYNC=$!
+
+python -u magnetron_rz_pic.py --t-us $T_US --xs $ROOT/warpx-data/MCC_cross_sections/Ar \
+  $EXTRA $RZ_ARGS >> $RUN/rzpic.log 2>&1
+RC=$?
+kill $SYNC 2>/dev/null
+if [ $RC -eq 0 ] && grep -q DONE $RUN/rzpic.log; then
+  touch $RUN/DONE; status "RUN DONE"; sync_out; status "outputs saved - stopping VM"
+  shutdown -h now
+else
+  sync_out; status "ERROR: run stopped (code $RC) - last log lines are in gs://$BUCKET/run/rzpic.log"
+fi
