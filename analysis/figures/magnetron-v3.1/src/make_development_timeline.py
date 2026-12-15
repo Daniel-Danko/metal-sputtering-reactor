@@ -13,9 +13,9 @@ rows = [
  ("V2", "Field solved, but\nelectrons escape",
   ["ok", "ok", "fail"] + [None]*5, {2: "2.0 % trapped"}),
  ("V3.1", "Current design",
-  ["ok", "ok", "ok", "ok", "ok", "ok", "prog", "next"],
+  ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "next"],
   {1: "FEMM ≈ Maxwell\n(0.9 mT RMS)", 2: "87.6 % trapped", 3: "C1 +3000 / C2 −1450 At\n94.1 % trapped",
-   4: "13.6 ions per e⁻\ngroove at r ≈ 31 mm", 5: "no effect on trap", 6: "ignites by itself\nrun in progress", 7: "next"}),
+   4: "13.6 ions per e⁻\ngroove at r ≈ 31 mm", 5: "no effect on trap", 6: "ignites by itself\n212 V, 48.5 mA", 7: "next"}),
 ]
 col = {"ok": OK, "fail": FAIL, "prog": PROG, "next": NEXT}
 fig, ax = plt.subplots(figsize=(15, 6.4))
@@ -51,7 +51,7 @@ for i, (name, note, st, labels) in enumerate(rows):
             ax.text(x, y-0.36, labels[k], ha="center", va="top", fontsize=7.6, color=c, fontweight="bold" if v == "fail" else "normal")
 # legend
 lx = 1.0
-for c, t, kind in [(OK, "passed", "ok"), (FAIL, "failed – design stopped here", "fail"), (PROG, "in progress", "prog"), (NEXT, "planned", "next")]:
+for c, t, kind in [(OK, "passed", "ok"), (FAIL, "failed – design stopped here", "fail"), (NEXT, "planned", "next")]:
     if kind == "next": ax.scatter(lx, -0.25, s=120, facecolors="white", edgecolors=c, linewidths=1.5, linestyles="--")
     elif kind == "prog": ax.plot(lx, -0.25, "o", ms=11, mfc=c, mec=c, fillstyle="left", markerfacecoloralt="white")
     else: ax.scatter(lx, -0.25, s=120, c=c)
