@@ -15,7 +15,7 @@ C1 (inner, main field) and C2 (outer, opposite direction, sets the field balance
 | Coil sweeps | WarpX 3D, 2000 e per run | C2 = −1450 At: 94.1 ± 0.5 % trapped, full edge band; trapping saturates above C1 ≈ 3000 At |
 | Argon collisions (MCC), 0.5 Pa | WarpX 3D + MCC, 200 primaries, 800 ns | 13.6 ionizations per electron, 29.4 eV per ion pair, ionization peak r = 31 mm |
 | Grounded shield ring (Stage A) | WarpX 3D, embedded boundary | No effect on trapping (94.10 % both); ionization within 1 % |
-| Self-consistent discharge | WarpX RZ PIC-MCC | **In progress** – results will be added after the full 10 µs run |
+| Self-consistent discharge (10 µs) | WarpX RZ PIC-MCC, 600 V / 8 kΩ, γ = 0.096 | Ignites by itself; 212 V, 48.5 mA at 10 µs (still drifting slowly); peak n_e ≈ 2×10¹⁶ m⁻³ over the racetrack; erosion peak r = 32.5 mm (FWHM 29.5–34.5 mm), mean ion energy ≈ 167 eV |
 
 All particle results are numerical predictions; nothing here is experimentally validated yet.
 
@@ -30,13 +30,14 @@ All particle results are numerical predictions; nothing here is experimentally v
 | `analysis/magnetic-field/maxwell-vs-femm-v3.1/` | Maxwell 3D vs FEMM comparison |
 | `simulation/plasma/warpx-magnetron-v3.1/scripts/` | Every script of the chain: FEMM Lua, field export to openPMD, WarpX ensemble / MCC / RZ PIC runs, analysis, figures, data export |
 | `simulation/plasma/warpx-magnetron-v3.1/results/` | Per-run analysis outputs: manifests, used inputs, trapping vs launch radius, losses, sweep and MCC summaries |
+| `…/results/rz_selfconsistent_10us/` | Self-consistent RZ run: circuit log (V, I vs time), particle counts, erosion histogram, field dumps every 0.5 µs (potential, electron and ion density). Run on a Google Cloud V100 in 2.1 h |
 | `…/results/shield_stageA/` | Complete shield Stage A runs including the raw WarpX dumps: trapping run (2000 e, 1200 ns), MCC run (200 e, 400 ns), short check run |
-| `analysis/figures/magnetron-v3.1/` | Final figures 01–06 (PNG + PDF) |
+| `analysis/figures/magnetron-v3.1/` | Final figures 01–06 (field, trapping, sweeps, MCC) and 13–18 (self-consistent plasma: side and top views, potential, ignition sequence, erosion, voltage/current), PNG + PDF, plus the development timeline |
 | `data/processed/magnetron-v3.1/` | `Magnetron_V31_simulation_data.xlsx` plus one CSV per sheet – the numbers behind every figure |
 
 ## Not in the repository
 
-Large and regenerable files are left out (see `.gitignore`): WarpX particle and field dumps (`.h5`) except the shield Stage A runs, checkpoints,
+Large and regenerable files are left out (see `.gitignore`): WarpX particle snapshots of the RZ run (5 × ~135 MB, over GitHub's file limit), other WarpX dumps except the shield Stage A and RZ field runs, checkpoints,
 3D field files (~0.6 GB each, over GitHub's 100 MB file limit; rebuilt from the `.fld` grids by `ansys_fld_to_openpmd.py`), FEMM `.ans` solutions, and run logs.
 They are rebuilt by the scripts.
 
@@ -50,5 +51,5 @@ Copy `scripts/` and the field grid into one working folder, then e.g.:
 - `bash run_v31_c2sweep.sh`, `bash run_v31_c1sweep.sh` – coil sweeps
 - `bash run_v31_mcc.sh` – collisions
 - `bash run_v31_shield.sh` – shield Stage A
-- `bash run_v31_rz.sh full 10` (or `restart 10 <checkpoint>`) – self-consistent RZ discharge
+- `bash run_v31_rz.sh full 10` (or `restart 10 <checkpoint>`) – self-consistent RZ discharge, or on Google Cloud: `cloud/gcp/` (see its README)
 - `python3 make_figures_v31.py`, `python3 make_data_export.py`, `python3 make_plasma_figures.py` – figures and data tables

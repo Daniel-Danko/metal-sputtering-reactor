@@ -78,7 +78,9 @@ cb = fig.colorbar(pc, ax=ax, shrink=0.7, pad=0.02); cb.set_label("φ [V]")
 save(fig, "14_potential_sideview")
 
 # 15: ignition sequence (density, small multiples)
-sel = [x for x in files if load(x)[0] > 0.1]
+want = [0.5, 1.0, 2.0, 4.0, 7.0, 10.0]
+tt_all = [load(x)[0] for x in files]
+sel = [files[min(range(len(files)), key=lambda k: abs(tt_all[k]-w))] for w in want]
 fig, axs = plt.subplots(2, 3, figsize=(13, 4.6), constrained_layout=True)
 for ax, x in zip(axs.flat, sel[:6]):
     tt, rr, zz, _, nn, _ = load(x)
@@ -126,3 +128,20 @@ topframe(ax, "Ion bombardment of the target (erosion pattern)")
 ax.text(0, 1.015, f"Ar⁺ hits per m² summed over t = 0–{tt:.2f} µs · self-consistent RZ run", transform=ax.transAxes, fontsize=8.5, color="#6b7280")
 cb = fig.colorbar(pc, ax=ax, shrink=0.8, pad=0.02); cb.set_label("ions per m²")
 save(fig, "17_erosion_topview")
+
+# 18: discharge ignition - cathode voltage and current vs time
+c = np.genfromtxt(RUN+"circuit.csv", delimiter=",", names=True)
+fig, ax = plt.subplots(figsize=(9, 4.8))
+ax.plot(c["t_us"], c["V_target"], color="#2563eb", lw=2, label="cathode voltage")
+ax.axhline(600, color="#9ca3af", ls=":", lw=1); ax.text(0.1, 585, "supply 600 V", color="#6b7280", fontsize=8.5, va="top")
+ax.set(xlabel="time [µs]", ylabel="cathode voltage [V]", ylim=(0, 650), xlim=(0, c["t_us"].max()))
+ax2 = ax.twinx(); ax2.spines["right"].set_visible(True)
+ax2.plot(c["t_us"], c["I_filt_mA"], color="#ea580c", lw=2, label="discharge current (200 ns filter)")
+ax2.set(ylabel="current [mA]", ylim=(0, 65))
+ax.set_title("Discharge ignition and approach to the operating point", pad=26)
+ax.text(0, 1.03, CAPTION, transform=ax.transAxes, fontsize=8.5, color="#6b7280")
+ax.text(c["t_us"][-1], c["V_target"][-1]+12, f"{c['V_target'][-1]:.0f} V", color="#2563eb", ha="right", fontsize=9.5, fontweight="bold")
+ax2.text(c["t_us"][-1], c["I_filt_mA"][-1]+2.5, f"{c['I_filt_mA'][-1]:.1f} mA", color="#ea580c", ha="right", fontsize=9.5, fontweight="bold")
+h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+ax.legend(h1+h2, l1+l2, loc="center right", frameon=False, fontsize=9)
+save(fig, "18_discharge_ignition")
