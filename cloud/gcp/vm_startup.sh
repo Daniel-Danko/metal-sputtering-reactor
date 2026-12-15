@@ -70,32 +70,38 @@ if [ ! -f $ROOT/warpx_built ]; then
 fi
 . $VENV/bin/activate
 
-# ---- 4. run, or continue from the newest checkpoint
+# ---- 4. run queue: metadata "runs" (lines "name | args"); a single run (t-us) if empty
 cd $RUN
-OUT=$(ls -d rzpic_*us_*_output 2>/dev/null | grep -v timing | head -1)
-if [ -f $RUN/DONE ]; then status "run already finished - stopping VM"; shutdown -h now; exit 0; fi
-EXTRA=""
-if [ -n "$OUT" ]; then
-  CK=$(ls -d $OUT/chk/chk* 2>/dev/null | sort | tail -1)
-  [ -n "$CK" ] && EXTRA="--restart $CK"
-fi
-status "starting ${T_US} us run ${EXTRA:-from t=0}"
+md runs > $RUN/runs.txt 2>/dev/null || true
+grep -qv '^[[:space:]]*\(#\|$\)' $RUN/runs.txt 2>/dev/null \
+  || echo "base | --t-us $T_US $RZ_ARGS" > $RUN/runs.txt
 
-sync_out() { gsutil -m -q rsync -r -x '.*/chk/.*' $RUN gs://$BUCKET/run >/dev/null 2>&1
-             gsutil -m -q rsync -r $RUN/$(ls -d rzpic_*_output | head -1)/chk \
-               gs://$BUCKET/run/chk >/dev/null 2>&1; }
+sync_out() { gsutil -m -q rsync -r -x '.*/chk/.*' $RUN gs://$BUCKET/run >/dev/null 2>&1; }
 ( while true; do sleep 600; sync_out
-    L=$(grep "^CIRCUIT" $RUN/rzpic.log | tail -1); [ -n "$L" ] && status "${L#CIRCUIT }"
+    LOG=$(cat $RUN/current_log 2>/dev/null)
+    L=$(grep "^CIRCUIT" "$LOG" 2>/dev/null | tail -1)
+    [ -n "$L" ] && status "[$(basename $LOG .log | sed 's/rzpic_//')] ${L#CIRCUIT }"
   done ) &
 SYNC=$!
 
-python -u magnetron_rz_pic.py --t-us $T_US --xs $ROOT/warpx-data/MCC_cross_sections/Ar \
-  $EXTRA $RZ_ARGS >> $RUN/rzpic.log 2>&1
-RC=$?
-kill $SYNC 2>/dev/null
-if [ $RC -eq 0 ] && grep -q DONE $RUN/rzpic.log; then
-  touch $RUN/DONE; status "RUN DONE"; sync_out; status "outputs saved - stopping VM"
-  shutdown -h now
-else
-  sync_out; status "ERROR: run stopped (code $RC) - last log lines are in gs://$BUCKET/run/rzpic.log"
-fi
+while IFS='|' read -r NAME ARGS; do
+  NAME=$(echo $NAME | tr -d ' '); case "$NAME" in ""|\#*) continue;; esac
+  [ -f $RUN/DONE_$NAME ] && continue
+  OUT=$(ls -d rzpic_*_shield_${NAME}_output 2>/dev/null | head -1); EXTRA=""
+  if [ -n "$OUT" ]; then CK=$(ls -d $OUT/chk/chk* 2>/dev/null | sort | tail -1)
+    [ -n "$CK" ] && EXTRA="--restart $CK"; fi
+  status "[$NAME] starting: $ARGS ${EXTRA:-from t=0}"
+  echo $RUN/rzpic_$NAME.log > $RUN/current_log
+  python -u magnetron_rz_pic.py --xs $ROOT/warpx-data/MCC_cross_sections/Ar --suffix _$NAME \
+    $ARGS $EXTRA >> $RUN/rzpic_$NAME.log 2>&1 < /dev/null
+  if grep -q " DONE:" $RUN/rzpic_$NAME.log; then
+    touch $RUN/DONE_$NAME; sync_out; status "[$NAME] RUN DONE"
+  else
+    kill $SYNC; sync_out
+    status "ERROR [$NAME]: run stopped - see gs://$BUCKET/run/rzpic_$NAME.log; stopping VM"
+    shutdown -h now; exit 1
+  fi
+done < $RUN/runs.txt
+kill $SYNC 2>/dev/null; sync_out
+status "ALL RUNS DONE - outputs saved - stopping VM"
+shutdown -h now

@@ -41,7 +41,7 @@ for TRY in "nvidia-tesla-v100 europe-west4-a" "nvidia-tesla-v100 europe-west4-b"
       --image=$IMG --image-project=deeplearning-platform-release \
       --boot-disk-size=100GB --boot-disk-type=pd-balanced \
       --scopes=cloud-platform --metadata=$META \
-      --metadata-from-file=startup-script=$HERE/vm_startup.sh; then
+      --metadata-from-file=startup-script=$HERE/vm_startup.sh,runs=${RUNS_FILE:-$HERE/runs.txt}; then
     echo "$ZONE" > $HERE/.zone
     echo
     echo "VM created: $GPU in $ZONE."

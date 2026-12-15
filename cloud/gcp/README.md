@@ -13,6 +13,7 @@ bash create_vm.sh 10
 
 | Script | Does |
 |---|---|
+| `queue_runs.sh` | Load the run list `runs.txt` into the VM and start it (creates the VM if it was deleted). The VM runs the list top to bottom and stops when done |
 | `create_vm.sh [us]` | Bucket + spot GPU VM; the VM builds WarpX (~1 h) and runs by itself |
 | `status.sh` | VM state and the latest progress lines (time, voltage, current) |
 | `resume.sh` | Start the VM again after a spot interruption or the 20 h limit; continues from the newest checkpoint |

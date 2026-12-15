@@ -1,0 +1,11 @@
+# IXION run queue - one run per line:   name | arguments for magnetron_rz_pic.py
+# The VM runs them top to bottom, skips finished ones (DONE_<name>), continues an unfinished
+# one from its newest checkpoint, and stops itself when all are done. Lines with # are ignored.
+# Run 1: baseline with a taller domain (100 mm instead of 60) to steady state, 8 kOhm ballast
+z96_r8k  | --t-us 25 --zmax 0.096 --rballast 8000
+# Run 3: I-V curve - lower ballast -> higher current (V = 600 V - I R)
+z96_r4k  | --t-us 20 --zmax 0.096 --rballast 4000
+z96_r2k  | --t-us 20 --zmax 0.096 --rballast 2000
+z96_r1k  | --t-us 20 --zmax 0.096 --rballast 1000
+# Run 2: grid check - the finished 10 us run again with half the cell size and time step
+dx02     | --t-us 10 --dx 2e-4 --dt 1e-11
