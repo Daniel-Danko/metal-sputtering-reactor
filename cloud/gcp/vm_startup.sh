@@ -45,7 +45,8 @@ if [ ! -d $ROOT/repo ]; then
   git clone -q --depth 1 https://github.com/BLAST-WarpX/warpx-data $ROOT/warpx-data \
     || git clone -q --depth 1 https://github.com/ECP-WarpX/warpx-data $ROOT/warpx-data
 fi
-cp -n $ROOT/repo/simulation/plasma/warpx-magnetron-v3.1/scripts/*.py $RUN/
+git -C $ROOT/repo pull -q || true      # newest scripts on every boot
+cp $ROOT/repo/simulation/plasma/warpx-magnetron-v3.1/scripts/*.py $RUN/
 cp -n $ROOT/repo/simulation/femm/magnetron-v3.1/field_export/magnetron_v31_Brz_c2m1450.h5 $RUN/
 
 # ---- 3. WarpX build (once, ~30-60 min)
@@ -88,7 +89,7 @@ while IFS='|' read -r NAME ARGS; do
   NAME=$(echo $NAME | tr -d ' '); case "$NAME" in ""|\#*) continue;; esac
   [ -f $RUN/DONE_$NAME ] && continue
   OUT=$(ls -d rzpic_*_shield_${NAME}_output 2>/dev/null | head -1); EXTRA=""
-  if [ -n "$OUT" ]; then CK=$(ls -d $OUT/chk/chk* 2>/dev/null | sort | tail -1)
+  if [ -n "$OUT" ]; then CK=$(ls -d $OUT/chk/chk* 2>/dev/null | sort -V | tail -1)
     [ -n "$CK" ] && EXTRA="--restart $CK"; fi
   status "[$NAME] starting: $ARGS ${EXTRA:-from t=0}"
   echo $RUN/rzpic_$NAME.log > $RUN/current_log

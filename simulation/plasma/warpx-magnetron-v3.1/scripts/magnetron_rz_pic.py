@@ -225,9 +225,15 @@ sim.initialize_inputs()
 print(f"{TAG}: RZ {NR} x {NZ} cells ({args.dx*1e3:.2f} mm), dt {DT:.1e} s, {MAX_STEPS} steps "
       f"({MAX_STEPS*DT*1e6:.2f} us), Vs {args.vsupply:.0f} V, R {args.rballast:.0f} ohm, gamma {args.gamma}", flush=True)
 t0 = time.time()
-sim.step(MAX_STEPS)
+# on a restart, run only the steps that remain up to --t-us (sim.step counts steps from now)
+import re as _re
+START = int(_re.search(r"(\d+)$", args.restart.rstrip("/")).group(1)) if args.restart else 0
+LEFT = max(MAX_STEPS - START, 0)
+print(f"starting at step {START}, running {LEFT} more steps to step {MAX_STEPS}", flush=True)
+if LEFT:
+    sim.step(LEFT)
 wall = time.time() - t0
-print(f"{TAG} DONE: {MAX_STEPS} steps in {wall/60:.1f} min ({1e3*wall/MAX_STEPS:.2f} ms/step)")
+print(f"{TAG} DONE: {LEFT} steps in {wall/60:.1f} min ({1e3*wall/max(LEFT,1):.2f} ms/step)")
 if args.test_steps:
     full = int(round(15e-6 / DT))
     print(f"TIMING: {1e3*wall/MAX_STEPS:.2f} ms/step  ->  15 us ({full} steps) would take about "
