@@ -5,7 +5,7 @@
 z96_r8k  | --t-us 25 --zmax 0.096 --rballast 8000
 # Run 3: I-V curve - lower ballast -> higher current (V = 600 V - I R)
 z96_r4k  | --t-us 20 --zmax 0.096 --rballast 4000
+# Run 2: grid check (moved up: check the grid before the high-current runs)
+dx02     | --t-us 10 --dx 2e-4 --dt 1e-11
 z96_r2k  | --t-us 20 --zmax 0.096 --rballast 2000
 z96_r1k  | --t-us 20 --zmax 0.096 --rballast 1000
-# Run 2: grid check - the finished 10 us run again with half the cell size and time step
-dx02     | --t-us 10 --dx 2e-4 --dt 1e-11
