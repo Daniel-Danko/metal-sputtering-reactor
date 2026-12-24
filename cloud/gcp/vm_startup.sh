@@ -71,6 +71,18 @@ if [ ! -f $ROOT/warpx_built ]; then
 fi
 . $VENV/bin/activate
 
+# ---- 3b. fields for other coil settings: any "--field magnetron_v31_Brz_<S>.h5" in the queue is
+#          converted from the repo's FEMM grid magnetron_v31_<S>_grid.fld (once)
+FE=$ROOT/repo/simulation/femm/magnetron-v3.1/field_export
+for F in $(md runs | grep -v '^[[:space:]]*#' | grep -o -- '--field [^ ]*' | awk '{print $2}' | sort -u); do
+  [ -f $RUN/$F ] && continue
+  S=$(echo $F | sed -n 's/^magnetron_v31_Brz_\(.*\)\.h5$/\1/p')
+  [ -n "$S" ] && [ -f $FE/magnetron_v31_${S}_grid.fld ] || { status "ERROR: no FEMM grid for $F"; continue; }
+  python -c "import openpmd_api" 2>/dev/null || pip install -q openpmd-api
+  python $RUN/ansys_fld_to_openpmd.py $FE/magnetron_v31_${S}_grid.fld $RUN/$F --geometry rz --length-unit mm \
+    && status "field $F converted" || status "ERROR: converting $F failed"
+done
+
 # ---- 4. run queue: metadata "runs" (lines "name | args"); a single run (t-us) if empty
 cd $RUN
 md runs > $RUN/runs.txt 2>/dev/null || true
