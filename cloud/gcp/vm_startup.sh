@@ -37,13 +37,16 @@ status() { echo "$(date -u +%F_%T) $*" | tee -a $RUN/status.txt
 OLDGPU=$(lspci | grep -iE "GV100|GP100|V100|P100")
 for i in $(seq 1 120); do
   nvidia-smi >/dev/null 2>&1 && break
-  if [ -n "$OLDGPU" ] && [ ! -f /opt/ixion_driver_fixed ] && \
-     modinfo -F license nvidia 2>/dev/null | grep -q MIT; then
+  NSWAP=$(cat /opt/ixion_driver_swaps 2>/dev/null || echo 0)     # at most 2 swap-and-reboot attempts
+  if [ -n "$OLDGPU" ] && [ "$NSWAP" -lt 2 ] && modinfo -F license nvidia 2>/dev/null | grep -q MIT; then
+    echo $((NSWAP+1)) > /opt/ixion_driver_swaps
     V=$(modinfo -F version nvidia | cut -d. -f1)
     echo "open NVIDIA module on Volta/Pascal - installing the classic $V module"
     A="apt-get -o DPkg::Lock::Timeout=900 -y"      # wait for Ubuntu's own first-boot updates
-    $A update && $A install linux-modules-nvidia-$V-server-$(uname -r) \
-      && { $A remove linux-modules-nvidia-$V-server-open-$(uname -r) || true; } \
+    # classic module for the running kernel AND, via the -gcp package, for kernels Ubuntu installs later;
+    # the open variant is removed for every kernel
+    $A update && $A install linux-modules-nvidia-$V-server-gcp linux-modules-nvidia-$V-server-$(uname -r) \
+      && { $A remove "linux-modules-nvidia-$V-server-open-*" || true; } \
       && depmod -a && touch /opt/ixion_driver_fixed && status "classic NVIDIA module installed - rebooting" \
       && reboot && exit 0
     status "driver swap failed (see /var/log/ixion.log) - retrying"
