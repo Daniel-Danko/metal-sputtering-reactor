@@ -2,7 +2,7 @@
 # Creates the IXION GPU VM (spot V100, P100 as fallback) in Google Cloud.
 # Run in Cloud Shell from this folder:   bash create_vm.sh [simulated_us]   (default 10)
 # The VM builds WarpX, runs the RZ PIC-MCC magnetron simulation, saves outputs to a
-# bucket every 10 min and stops itself when done. Hard limit: 20 h per start.
+# bucket every 10 min and stops itself when done. Hard limit: 72 h per start.
 set -u
 T_US=${1:-10}
 P=$(gcloud config get-value project 2>/dev/null)
@@ -37,7 +37,7 @@ for TRY in "nvidia-tesla-v100 europe-west4-a" "nvidia-tesla-v100 europe-west4-b"
   if gcloud compute instances create $VM --project=$P --zone=$ZONE \
       --machine-type=n1-standard-8 --accelerator=type=$GPU,count=1 \
       --provisioning-model=SPOT --instance-termination-action=STOP \
-      --max-run-duration=20h --maintenance-policy=TERMINATE \
+      --max-run-duration=72h --maintenance-policy=TERMINATE \
       --image=$IMG --image-project=deeplearning-platform-release \
       --boot-disk-size=100GB --boot-disk-type=pd-balanced \
       --scopes=cloud-platform --metadata=$META \
