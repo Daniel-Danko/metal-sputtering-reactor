@@ -35,19 +35,22 @@ status() { echo "$(date -u +%F_%T) $*" | tee -a $RUN/status.txt
 # Volta/Pascal (V100/P100) cannot run NVIDIA's "open" kernel module that newer images ship.
 # If that module is loaded on such a GPU, swap in the classic one of the same version, reboot.
 OLDGPU=$(lspci | grep -iE "GV100|GP100|V100|P100")
-for i in $(seq 1 60); do
+for i in $(seq 1 120); do
   nvidia-smi >/dev/null 2>&1 && break
   if [ -n "$OLDGPU" ] && [ ! -f /opt/ixion_driver_fixed ] && \
      modinfo -F license nvidia 2>/dev/null | grep -q MIT; then
     V=$(modinfo -F version nvidia | cut -d. -f1)
     echo "open NVIDIA module on Volta/Pascal - installing the classic $V module"
-    apt-get update -qq && apt-get install -y -qq linux-modules-nvidia-$V-server-$(uname -r) \
-      && apt-get remove -y -qq linux-modules-nvidia-$V-server-open-$(uname -r) \
-      && depmod -a && touch /opt/ixion_driver_fixed && reboot && exit 0
+    A="apt-get -o DPkg::Lock::Timeout=900 -y"      # wait for Ubuntu's own first-boot updates
+    $A update && $A install linux-modules-nvidia-$V-server-$(uname -r) \
+      && { $A remove linux-modules-nvidia-$V-server-open-$(uname -r) || true; } \
+      && depmod -a && touch /opt/ixion_driver_fixed && status "classic NVIDIA module installed - rebooting" \
+      && reboot && exit 0
+    status "driver swap failed (see /var/log/ixion.log) - retrying"
   fi
   sleep 20
 done
-nvidia-smi >/dev/null 2>&1 || { status "ERROR: no NVIDIA driver after 20 min"; exit 1; }
+nvidia-smi >/dev/null 2>&1 || { status "ERROR: no NVIDIA driver after 40 min"; exit 1; }
 GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
 case "$GPU" in *V100*) ARCH=7.0;; *P100*) ARCH=6.0;; *A100*) ARCH=8.0;; *T4*) ARCH=7.5;;
   *L4*) ARCH=8.9;; *H100*) ARCH=9.0;; *) ARCH=7.0;; esac
@@ -67,7 +70,7 @@ cp -n $ROOT/repo/simulation/femm/magnetron-v3.1/field_export/magnetron_v31_Brz_c
 # ---- 3. WarpX build (once, ~30-60 min)
 if [ ! -f $ROOT/warpx_built ]; then
   status "building WarpX $WX for sm_${ARCH/./} (30-60 min)"
-  apt-get update -qq && apt-get install -y -qq build-essential cmake ninja-build libhdf5-dev python3-venv python3-dev git
+  apt-get -o DPkg::Lock::Timeout=900 update -qq && apt-get -o DPkg::Lock::Timeout=900 install -y -qq build-essential cmake ninja-build libhdf5-dev python3-venv python3-dev git
   [ -d $VENV ] || python3 -m venv $VENV; . $VENV/bin/activate
   pip install -q --upgrade pip wheel setuptools "cmake>=3.24" numpy scipy h5py picmistandard periodictable
   [ -d $ROOT/warpx/.git ] || git clone -q --depth 1 -b $WX https://github.com/BLAST-WarpX/warpx \
