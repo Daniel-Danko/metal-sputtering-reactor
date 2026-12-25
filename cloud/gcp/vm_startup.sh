@@ -13,6 +13,21 @@ RZ_ARGS=$(md rz-args || true)
 T_US=${T_US:-10}; BRANCH=${BRANCH:-magnetron-v3.1}; WX=${WX:-26.10}
 ROOT=/opt/ixion; RUN=$ROOT/run; VENV=$ROOT/venv
 mkdir -p $RUN
+# ---- 0. disk space: checkpoints are large (100s of MB each). Finished runs keep none, an
+#         unfinished run keeps its 2 newest; old apt/journal files go too.
+prune_chk() {
+  for D in $RUN/rzpic_*_output; do
+    [ -d $D/chk ] || continue
+    N=$(basename $D | sed -n 's/^rzpic_.*_shield_\(.*\)_output$/\1/p')
+    if { [ -n "$N" ] && [ -f $RUN/DONE_$N ]; } || { [ -z "$N" ] && [ -f $RUN/DONE ]; }; then
+      rm -rf $D/chk
+    else
+      ls -d $D/chk/chk* 2>/dev/null | sort -V | head -n -2 | xargs -r rm -rf
+    fi
+  done
+}
+prune_chk; apt-get clean >/dev/null 2>&1; journalctl --vacuum-size=100M >/dev/null 2>&1
+echo "disk after cleanup: $(df -h / | tail -1)"
 status() { echo "$(date -u +%F_%T) $*" | tee -a $RUN/status.txt
            gsutil -q cp $RUN/status.txt gs://$BUCKET/status.txt || true; }
 
@@ -90,7 +105,7 @@ grep -qv '^[[:space:]]*\(#\|$\)' $RUN/runs.txt 2>/dev/null \
   || echo "base | --t-us $T_US $RZ_ARGS" > $RUN/runs.txt
 
 sync_out() { gsutil -m -q rsync -r -x '.*/chk/.*' $RUN gs://$BUCKET/run >/dev/null 2>&1; }
-( while true; do sleep 600; sync_out
+( while true; do sleep 600; prune_chk; sync_out
     LOG=$(cat $RUN/current_log 2>/dev/null)
     L=$(grep "^CIRCUIT" "$LOG" 2>/dev/null | tail -1)
     [ -n "$L" ] && status "[$(basename $LOG .log | sed 's/rzpic_//')] ${L#CIRCUIT }"
@@ -105,8 +120,18 @@ while IFS='|' read -r NAME ARGS; do
     [ -n "$CK" ] && EXTRA="--restart $CK"; fi
   status "[$NAME] starting: $ARGS ${EXTRA:-from t=0}"
   echo $RUN/rzpic_$NAME.log > $RUN/current_log
-  python -u magnetron_rz_pic.py --xs $ROOT/warpx-data/MCC_cross_sections/Ar --suffix _$NAME \
-    $ARGS $EXTRA >> $RUN/rzpic_$NAME.log 2>&1 < /dev/null
+  for TRY in 1 2; do
+    T0=$(date +%s)
+    python -u magnetron_rz_pic.py --xs $ROOT/warpx-data/MCC_cross_sections/Ar --suffix _$NAME \
+      $ARGS $EXTRA >> $RUN/rzpic_$NAME.log 2>&1 < /dev/null
+    grep -q " DONE:" $RUN/rzpic_$NAME.log && break
+    # a restart that dies within 10 min = broken newest checkpoint: drop it, use the one before
+    if [ -n "$CK" ] && [ $(( $(date +%s) - T0 )) -lt 600 ]; then
+      status "[$NAME] checkpoint $(basename $CK) unusable - trying the previous one"
+      rm -rf $CK; CK=$(ls -d $OUT/chk/chk* 2>/dev/null | sort -V | tail -1)
+      EXTRA=""; [ -n "$CK" ] && EXTRA="--restart $CK"
+    else break; fi
+  done
   if grep -q " DONE:" $RUN/rzpic_$NAME.log; then
     touch $RUN/DONE_$NAME; sync_out; status "[$NAME] RUN DONE"
   else
