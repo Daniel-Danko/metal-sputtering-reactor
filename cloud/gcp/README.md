@@ -17,6 +17,7 @@ bash create_vm.sh 10
 | `create_vm.sh [us]` | Bucket + spot GPU VM; the VM builds WarpX (~1 h) and runs by itself |
 | `status.sh` | VM state and the latest progress lines (time, voltage, current) |
 | `resume.sh` | Start the VM again after a spot interruption or the 20 h limit; continues from the newest checkpoint |
+| `download_lean.sh` | Zip only the files needed for figures (logs, erosion, a few field dumps per run): ~100-300 MB |
 | `download.sh` | Zip the outputs (without checkpoints) for download from Cloud Shell |
 | `delete.sh` | Delete the VM and its disk (the results bucket is kept) |
 
