@@ -2,8 +2,10 @@
 *.h5
 !simulation/femm/magnetron-v3.1/field_export/*.h5
 !simulation/plasma/warpx-magnetron-v3.1/results/shield_stageA/**/*.h5
+!simulation/plasma/warpx-magnetron-v3.1/results/rz_selfconsistent_10us/**/*.h5
 *.pmd
 !simulation/plasma/warpx-magnetron-v3.1/results/shield_stageA/**/*.pmd
+!simulation/plasma/warpx-magnetron-v3.1/results/rz_selfconsistent_10us/**/*.pmd
 *.ans
 chk*/
 diags/

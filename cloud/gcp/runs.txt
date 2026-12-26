@@ -1,0 +1,22 @@
+# IXION run queue - one run per line:   name | arguments for magnetron_rz_pic.py
+# The VM runs them top to bottom, skips finished ones (DONE_<name>), continues an unfinished
+# one from its newest checkpoint, and stops itself when all are done. Lines with # are ignored.
+# --- finished (results in the bucket; lines marked #done# are skipped on a fresh VM)
+#done# z96_r8k  | --t-us 25 --zmax 0.096 --rballast 8000
+#done# z96_r4k  | --t-us 20 --zmax 0.096 --rballast 4000
+#done# dx02     | --t-us 10 --dx 2e-4 --dt 1e-11
+# (z96_r2k on the 0.4 mm grid went numerically unstable at ~9 us: dropped; z96_r1k dropped too)
+#
+# --- coil study (8 kOhm, 96 mm domain; 0.4 mm grid is converged at this current)
+#done# coil_c2m1200  | --t-us 20 --zmax 0.096 --rballast 8000 --field magnetron_v31_Brz_c2m1200.h5
+#done# coil_c2m2100  | --t-us 20 --zmax 0.096 --rballast 8000 --field magnetron_v31_Brz_c2m2100.h5
+#done# coil_c1p2000  | --t-us 20 --zmax 0.096 --rballast 8000 --field magnetron_v31_Brz_c1p2000_c2m967.h5
+#
+# --- target material study: secondary-electron yield gamma from Baragiola's formula
+#     gamma = 0.032 (0.78*15.76 eV - 2*phi): Ag phi 4.26 eV, Au 5.10 eV, Pt 5.65 eV (Cu 4.65 eV -> 0.096)
+#done# mat_ag  | --t-us 20 --zmax 0.096 --rballast 8000 --gamma 0.121
+#done# mat_au  | --t-us 20 --zmax 0.096 --rballast 8000 --gamma 0.067
+mat_pt  | --t-us 20 --zmax 0.096 --rballast 8000 --gamma 0.032
+#
+# --- 4 kOhm point on the fine grid (checks the 110 mA result; slowest run, last)
+z96_r4k_fine | --t-us 20 --zmax 0.096 --rballast 4000 --dx 2e-4 --dt 1e-11

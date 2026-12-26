@@ -33,6 +33,8 @@ The project investigates the electromagnetic design, magnetic-field distribution
 
 ## Magnetron V3.1
 
+![Magnetron development timeline: V1 failed the FEMM field check, V2 failed the WarpX trapping test, V3 trapped 87.6 % and was refined into V3.1, which passes all tests so far (grid-convergence run in progress)](analysis/figures/magnetron-v3.1/00_development_timeline.png)
+
 The current magnetron design (Ø100 mm Cu target, two-coil electromagnet) with its full simulation chain:
 FEMM / Maxwell field design, WarpX electron-trapping and coil-sweep studies, argon collisions (MCC),
 the grounded shield check, and a self-consistent RZ discharge simulation (in progress).
